@@ -1,0 +1,34 @@
+title: Split Environment Variable Assembly with Encoded PowerShell
+id: 18a385c3-517c-48ba-aa8d-450b5b00b607
+status: experimental
+description: >-
+  Detects a command line that sets an environment-variable fragment, expands
+  fragments through CALL, and supplies PowerShell's EncodedCommand option. The
+  verified ClickFix HTA used this pattern to assemble the PowerShell command
+  without placing the complete interpreter name in the parent command line.
+author: Codex (analyst21)
+date: 2026-12-10
+tags:
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_obfuscation:
+    CommandLine|contains|all:
+      - 'set x='
+      - 'call %'
+      - 'EncodedCommand'
+  condition: selection_obfuscation
+falsepositives:
+  - Red-team, detection-validation, or malware-analysis scripts reproducing this obfuscation pattern.
+  - Uncommon administrative batch wrappers that build a command from environment variables and pass an encoded PowerShell payload.
+fp_likelihood: medium
+recommended_role: hunt
+precision_notes: >-
+  The conjunction is behaviorally specific but uses a literal variable name
+  and can occur in authorized testing. The rule intentionally does not require
+  an mshta parent so it can find the same obfuscation outside this one chain;
+  prioritize matches whose parent is mshta.exe and whose child lineage reaches
+  PowerShell.
+level: medium

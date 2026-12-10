@@ -1,0 +1,4 @@
+2026-12-10T12:30:48Z	LOG-RESET-BEFORE-RUN
+2026-12-10T12:38:54.668551Z	192.168.1.70	GET	/verify.hta		UA=Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; Win64; x64; Trident/7.0; .NET4.0C; .NET4.0E)	
+2026-12-10T12:38:54.994800Z	192.168.1.70	GET	/stage2	id=555c870aa2127f11	UA=Mozilla/5.0 (Windows NT; Windows NT 10.0; ja-JP) WindowsPowerShell/5.1.19041.6456	
+2026-12-10T12:38:55.241495Z	192.168.1.70	GET	/done	id=555c870aa2127f11	UA=Mozilla/5.0 (Windows NT; Windows NT 10.0; ja-JP) WindowsPowerShell/5.1.19041.6456	
