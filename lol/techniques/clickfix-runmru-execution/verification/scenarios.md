@@ -60,10 +60,17 @@ recomputed here.
 
 ## Rule coverage and precision
 
-- `registry_set_clickfix_runmru_download.yml` matches all five RunMRU values:
-  records 42803, 43779, 44080, 44440, and 44471. The added `finger ` token is
-  required for Form E because that value contains neither `cmd /c` nor another
-  prior token.
+- `registry_set_clickfix_runmru_download.yml` is the precise alert tier and
+  matches all five RunMRU values: A via `http://`, B via `IEX`/`http://`, C via
+  `curl`/`http://`, D via `mshta vbscript:`, and E via bare `finger`. The bare
+  `finger` token fixes the earlier trailing-space defect. The rule also covers
+  UNC `\\` and `DavWWWRoot` constructs, although that scenario remains open.
+- `registry_set_runmru_interpreter_or_lolbin.yml` is the broad hunt tier. It
+  matches bare interpreter or LOLBIN values such as `powershell.exe\1`, `pwsh`,
+  `cmd`, `wscript`, `cscript`, `rundll32`, `regsvr32`, `schtasks`, `msiexec`,
+  and `%comspec%`. It intentionally matches none of Forms A–E because each
+  verified value contains an alert-tier construct and is excluded from the
+  hunt tier.
 - `proc_creation_mshta_spawns_shell.yml` matches only Form A, record 42914.
   Form D is a measured blind spot because its inline scriptlet stays inside
   mshta and spawns no child. SigmaHQ already ships equivalent mshta child
@@ -79,19 +86,27 @@ recomputed here.
   URL or file-output switch, and pipes commands to cmd rather than writing the
   transfer to a file.
 
-All four rules are experimental and keep `fp_likelihood`, `precision_notes`,
-`recommended_role`, and `level` together. The RunMRU rule is a low-FP,
-level-high alert; the three supporting rules are level-medium hunts.
+All five rules are experimental and keep `fp_likelihood`, `precision_notes`,
+`recommended_role`, and `level` together. The precise RunMRU rule is a low-FP,
+level-high alert, with the caveat that the clean corpus contains only about
+three human RunMRU values. The broad RunMRU rule is a high-FP, level-medium
+hunt; the three supporting rules are also level-medium hunts.
 
 ## Upstream overlap and distinct contribution
 
-Forms A, B, and C are already covered by SigmaHQ level-high rules for remote
-mshta, PowerShell IEX/WebClient download cradles, and cmd/download behavior.
-Those upstream rules should be adopted and measured. This verification's
-distinct contributions are:
+SigmaHQ's `registry_set_runmru_command_execution.yml` (`f9d091f6`) is a broad,
+level-low RunMRU hunt that catches all five verified forms. Its level-high
+`registry_set_potential_clickfix_execution.yml` (`f5fe36cf`) requires RunMRU,
+a URL, and a lure or tool; `registry_set_runmru_susp_command_execution.yml`
+(`a7df0e9e`) requires RunMRU, PowerShell or pwsh, and a suspicious argument.
+The latter two structurally miss the no-URL Form D (inline mshta scriptlet) and
+Form E (finger piped to cmd).
 
-1. the RunMRU registry artifact, which supplies cross-form paste provenance;
-2. the runtime-assembly rule, which sees the split-variable cmd.exe layer.
+This verification's RunMRU contribution is a precision-measured ALERT tier for
+the no-URL RunMRU forms (inline mshta scriptlet, finger) that upstream's
+level-high ClickFix registry rules miss, plus a broad hunt tier for bare
+interpreter paste. The other distinct contribution is the runtime-assembly
+rule, which sees the split-variable cmd.exe layer.
 
 SigmaHQ's `proc_creation_win_powershell_encode.yml` fires on the child
 PowerShell `-EncodedCommand`, not on the cmd.exe command where the obfuscation
@@ -112,11 +127,12 @@ LAB-CAPABILITY exclusions:
   yields `explorer.exe` parentage and a user-SID RunMRU value.
 - **WebDAV/UNC map from the Run dialog — OPEN.** No WebDAV service or UNC share
   was stood up in this run; this was a skipped step, not a missing lab
-  capability. The current RunMRU rule also has no UNC `\\` token.
+  capability. The precise alert tier now includes UNC `\\` and `DavWWWRoot`,
+  but that coverage has not been lab-verified.
 - **FileFix / Explorer address-bar paste — OPEN.** FileFix produces no RunMRU
-  artifact, so the primary rule is structurally blind. It needs the alternative
-  `explorer.exe`-parent provenance signal. SigmaHQ ships FileFix rules that the
-  lab can later grade.
+  artifact, so both RunMRU tiers are structurally blind. It needs the
+  alternative `explorer.exe`-parent provenance signal. SigmaHQ ships FileFix
+  rules that the lab can later grade.
 
 macOS ClickFix and Linux ClickFix remain **LAB-CAPABILITY** exclusions: there
 is no macOS host and no `linux_verify_baseline`. See

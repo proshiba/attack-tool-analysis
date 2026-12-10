@@ -7,9 +7,9 @@ WebClient cradle, a cmd/curl downloader, an inline mshta vbscript scriptlet
 with no child, and a finger-protocol downloader piped to cmd.
 
 The evidence contains 269 normalized Windows events from Sysmon, PowerShell
-Script Block and Module Logging, and Security 4688. The primary RunMRU rule
-matches all five modeled RunMRU values. This raises verified scenario coverage
-from 4/8 to 5/8 (62.5%), above the 0.6 floor.
+Script Block and Module Logging, and Security 4688. The precise RunMRU alert
+tier matches all five modeled RunMRU values. This raises verified scenario
+coverage from 4/8 to 5/8 (62.5%), above the 0.6 floor.
 
 ## Safety and topology
 
@@ -31,8 +31,11 @@ svchost attribution; no packet, Zeek, or Suricata evidence is claimed.
 
 ## Artifacts
 
-- `sigma/registry_set_clickfix_runmru_download.yml` — primary cross-form
-  RunMRU coverage; matches Forms A–E after adding the `finger ` token.
+- `sigma/registry_set_clickfix_runmru_download.yml` — precise alert tier;
+  matches Forms A–E through remote-fetch, encoded/eval, inline script-host,
+  pipe-to-cmd, UNC, or WebDAV constructs, including bare `finger`.
+- `sigma/registry_set_runmru_interpreter_or_lolbin.yml` — broad hunt tier for
+  a bare interpreter or LOLBIN name without any alert-tier construct.
 - `sigma/proc_creation_mshta_spawns_shell.yml` — portable complementary hunt;
   matches Form A and retains the demonstrated Form-D no-child blind spot.
 - `sigma/proc_creation_runmru_split_var_encoded_powershell.yml` — generalized
@@ -55,11 +58,19 @@ svchost attribution; no packet, Zeek, or Suricata evidence is claimed.
 
 ## Coverage interpretation
 
-SigmaHQ already covers the remote-mshta, PowerShell download-cradle, and cmd
-downloader behaviors in Forms A, B, and C with level-high rules. This
-verification does not claim those behaviors as novel. Its distinct detection
-contributions are the cross-form RunMRU registry artifact and the split-variable
-rule for the cmd.exe layer where the interpreter name is assembled at runtime.
+SigmaHQ's `registry_set_runmru_command_execution.yml` (`f9d091f6`) already
+catches all five forms as a level-low broad hunt. Its level-high
+`registry_set_potential_clickfix_execution.yml` (`f5fe36cf`) requires RunMRU,
+a URL, and a lure or tool; `registry_set_runmru_susp_command_execution.yml`
+(`a7df0e9e`) requires RunMRU, PowerShell or pwsh, and a suspicious argument.
+Those two level-high rules structurally miss no-URL Form D (inline mshta
+scriptlet) and Form E (finger piped to cmd).
+
+The local RunMRU contribution is therefore a precision-measured ALERT tier for
+the no-URL RunMRU forms (inline mshta scriptlet, finger) that upstream's
+level-high ClickFix registry rules miss, plus a broad hunt tier for bare
+interpreter paste. The other distinct contribution is the split-variable rule
+for the cmd.exe layer where the interpreter name is assembled at runtime.
 SigmaHQ's encoded-PowerShell rule sees the child PowerShell command, while the
 local rule exposes that additional defense-evasion layer.
 

@@ -322,16 +322,37 @@
   "sigma": [
     {
       "ref": "sigma/registry_set_clickfix_runmru_download.yml",
-      "tier": "primary",
+      "tier": "precise-alert",
       "status": "experimental",
       "forms_matched": ["A", "B", "C", "D", "E"],
       "matching_record_ids": [42803, 43779, 44080, 44440, 44471],
-      "telemetry_result": "matches every non-MRUList RunMRU value; Form E requires the added finger token",
+      "telemetry_result": "matches every verified non-MRUList RunMRU value through an alert-tier construct: A via http://, B via IEX/http://, C via curl/http://, D via mshta vbscript:, and E via bare finger",
       "provisional_precision": {
         "fp_likelihood": "low",
-        "precision_notes": "RunMRU stores suspicious execution text but does not itself prove a human paste or successful execution.",
+        "precision_notes": "The clean corpus contains only about six RunMRU writes and about three human Run-dialog values, so zero matches are weak FP evidence. This tier requires a suspicious construct beyond a bare tool name; its additive value is no-URL Forms D and E, which the upstream level-high ClickFix RunMRU rules structurally miss. Bare interpreter-only values remain in the hunt tier.",
         "recommended_role": "alert",
         "level": "high"
+      }
+    },
+    {
+      "ref": "sigma/registry_set_runmru_interpreter_or_lolbin.yml",
+      "tier": "broad-hunt",
+      "status": "experimental",
+      "forms_matched": [],
+      "matching_record_ids": [],
+      "forms_not_matched": {
+        "A": "Excluded from the hunt tier because the value contains the alert-tier http:// construct.",
+        "B": "Excluded from the hunt tier because the value contains alert-tier IEX, DownloadString, Net.WebClient, hidden-window, and http:// constructs.",
+        "C": "Excluded from the hunt tier because the value contains alert-tier curl, http://, and -o constructs.",
+        "D": "Excluded from the hunt tier because the value contains the alert-tier mshta vbscript: construct.",
+        "E": "Excluded from the hunt tier because the value contains the alert-tier finger and pipe-to-cmd constructs."
+      },
+      "telemetry_result": "The exclusion is intentional: this tier matches bare interpreter or LOLBIN RunMRU values such as powershell.exe\\1, pwsh, cmd, wscript, cscript, rundll32, regsvr32, schtasks, msiexec, or %comspec% only when no alert-tier construct is present.",
+      "provisional_precision": {
+        "fp_likelihood": "high",
+        "precision_notes": "This is a correlation lead that matches the SharpRDP-style bare powershell.exe\\1 value and routine administrator paste alike; the clean corpus has only about three human RunMRU samples, including cmd.",
+        "recommended_role": "hunt",
+        "level": "medium"
       }
     },
     {
@@ -390,6 +411,31 @@
   "upstream": [
     {
       "source": "SigmaHQ/sigma",
+      "rule": "registry_set_runmru_command_execution.yml",
+      "rule_id_prefix": "f9d091f6",
+      "forms": ["A", "B", "C", "D", "E"],
+      "upstream_level": "low",
+      "disposition": "adopt as the broad RunMRU hunt baseline",
+      "coverage_note": "Its broad RunMRU command-token logic already catches all five verified forms; the local additive claim is limited to high-confidence alerting on the no-URL Forms D and E."
+    },
+    {
+      "source": "SigmaHQ/sigma",
+      "rule": "registry_set_potential_clickfix_execution.yml",
+      "rule_id_prefix": "f5fe36cf",
+      "upstream_level": "high",
+      "disposition": "adopt-and-measure alongside the local precise alert",
+      "coverage_note": "Its RunMRU AND URL AND (lure OR tool) conjunction structurally misses no-URL Form D (inline mshta vbscript) and Form E (finger piped to cmd)."
+    },
+    {
+      "source": "SigmaHQ/sigma",
+      "rule": "registry_set_runmru_susp_command_execution.yml",
+      "rule_id_prefix": "a7df0e9e",
+      "upstream_level": "high",
+      "disposition": "adopt-and-measure alongside the local precise alert",
+      "coverage_note": "Its RunMRU AND PowerShell/pwsh AND suspicious-argument conjunction structurally misses no-URL Form D (inline mshta vbscript) and Form E (finger piped to cmd)."
+    },
+    {
+      "source": "SigmaHQ/sigma",
       "rule_family": "remote mshta execution",
       "forms": ["A"],
       "upstream_level": "high",
@@ -441,13 +487,13 @@
       "status": "OPEN",
       "lab_runnable": true,
       "reason": "No WebDAV service or UNC share was stood up in this run; this was a skipped step, not a missing capability.",
-      "rule_gap": "The RunMRU rule has no UNC \\\\ token."
+      "rule_coverage": "The precise alert tier now includes UNC \\\\ and DavWWWRoot constructs, but this scenario remains unverified."
     },
     {
       "name": "FileFix / Explorer address-bar paste",
       "status": "OPEN",
       "lab_runnable": true,
-      "reason": "FileFix produces no RunMRU artifact, so the primary rule is structurally blind.",
+      "reason": "FileFix produces no RunMRU artifact, so both RunMRU tiers are structurally blind.",
       "verification_need": "Use the alternative explorer-parent provenance signal and later grade the upstream SigmaHQ FileFix rules."
     }
   ],
@@ -466,7 +512,7 @@
     }
   ],
   "limitations": [
-    "Positive telemetry only; rule precision remains provisional despite the auditor-reported split-variable FP result.",
+    "The clean corpus contains about 1.15 million events but only about six RunMRU writes and about three human Run-dialog values, so the effective FP sample for both RunMRU tiers is small and precision remains provisional.",
     "No NSM was available, so packet, Zeek, Suricata, HTTP-header, and network User-Agent claims are out of scope.",
     "The guest-agent PowerShell trigger, rather than explorer.exe, is the parent of every top process; modeled RunMRU values are under HKU\\.DEFAULT.",
     "RunMRU EID 13 establishes the registry artifact but does not prove a human paste.",
