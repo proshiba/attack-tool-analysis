@@ -1,20 +1,21 @@
 # Playbook: Prepare a Windows target for attack-tool verification
 
-Audience: the lab orchestrator (Codex on the AI VM). Goal — bring a Windows analysis VM to a
+Audience: the orchestrator (Claude @ orchestrator21), which holds the Proxmox token. Goal — bring a Windows analysis VM to a
 clean, **richly instrumented** baseline so an attack tool can be run and its telemetry captured
 **comprehensively** for detection engineering (Sigma).
 
 ## Inputs
-- **Target VM**: default `104` = `WIN10-ANALYSIS`, `192.168.1.52` (Windows 10 LTSC).
-- **Helpers**: `~/bin/lab-exec <vmid> <cmd...>`, `~/bin/lab-push`, `~/bin/lab-pull`
-  (lab-pull is Windows-capable — it uses native PowerShell Base64 for Windows targets).
-- **Proxmox API creds**: `~/.config/lab/pve.env` (node `analysis-proxmox`).
+- **Target VM**: `120` = `win10inv`, `192.168.1.70` (vmbr1, Windows 10 19045). See [`../NETWORK.md`](../NETWORK.md).
+- **Guest control / file transfer**: performed by the **orchestrator** (holds the scoped Proxmox
+  token), via the Proxmox guest agent (`lab-exec`; file push/pull via the agent's base64 file API).
+- **Proxmox API creds**: `~/.config/lab/pve.env` on the orchestrator (node `analysisenv01`).
 - **Canonical baseline snapshot**: **`win_verify_baseline`** (Defender-off + verification-grade
   Sysmon + the C:\Tools collection toolset).
 
 ## Running Windows commands over the guest agent
 For multi-line PowerShell, base64-encode a UTF-16LE script and run
-`powershell -NoProfile -EncodedCommand <B64>`, or `lab-push` a `.ps1` to `C:\lab\`. Always parse
+`powershell -NoProfile -EncodedCommand <B64>`, or push a `.ps1` to `C:\lab\` via the guest agent
+(write the file with the agent's base64 file API). Always parse
 the guest-agent JSON (`out-data`/`err-data`/`exitcode`). PowerShell CLIXML progress on stderr is
 noise, not an error.
 
@@ -62,9 +63,10 @@ noise, not an error.
      (deep file/reg/proc trace), Autoruns, Handle, Sigcheck, Process Explorer, Tcpview, PsTools.
    - **Network capture**: built-in **`pktmon`** for a **full-packet** pcap of network/C2 tool runs
      (`pktmon start --capture --pkt-size 0 -f cap.etl` → `pktmon stop` → `pktmon pcapng cap.etl -o
-     cap.pcapng`). The `.pcapng` is analyzed off-host by the **NSM VM 106** (Zeek+Suricata+JA3) via
-     the AI-VM helper `~/bin/nsm-analyze` — see verify-tool.md step 4. (Npcap+tshark optional; free
-     Npcap has no unattended silent installer.)
+     cap.pcapng`). *NSM (Zeek/Suricata) is not built in .21 yet, so off-host pcap analysis
+     (`nsm-analyze`) is currently skipped — see verify-tool.md step 4; record endpoint network
+     signals (Sysmon EID 3/22) instead.* (Npcap+tshark optional; free Npcap has no unattended
+     silent installer.)
    - **`C:\Tools\collect-run.ps1 -StartUtc <iso8601> -EndUtc <iso8601> -OutDir <path>`** — exports
      the `Microsoft-Windows-Sysmon/Operational`, `Security`, `Microsoft-Windows-PowerShell/Operational`,
      and `Microsoft-Windows-Windows Defender/Operational` channels (time-filtered EVTX) plus a

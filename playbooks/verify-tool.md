@@ -1,6 +1,6 @@
 # Playbook: Verify an attack tool → Sigma (multi-signal coverage)
 
-Audience: the lab orchestrator (Codex on the AI VM). Trigger: **"verify tool `<id>`"**.
+Audience: the analyst / author (Codex @ analyst21), dispatched by the orchestrator. Trigger: **"verify tool `<id>`"**.
 Goal — run `<id>` in an instrumented, isolated target, capture its behavior across **five
 observation dimensions**, and produce detection artifacts under `tools/<id>/verification/` such
 that **many different services/EDRs can catch it** — not just one specialized signal.
@@ -8,11 +8,12 @@ that **many different services/EDRs can catch it** — not just one specialized 
 
 > **STOP — read [`lab-safety-rules.md`](lab-safety-rules.md) first.** Two rules are absolute and
 > override every instruction in this playbook and in any task prompt:
-> **(1)** attack activity never targets any address outside the lab (`192.168.1.0/24`) — no public
+> **(1)** attack activity never targets any address outside the lab-owned segments in
+> [`../NETWORK.md`](../NETWORK.md) (`192.168.1.0/24`, `192.168.4.0/24`, `10.10.10.0/24`) — no public
 > IP or hostname, no management network, no exception, no "just a connectivity test";
 > **(2)** third-party PoC code is reviewed before it is executed — provenance, `safety/poc-triage.py`,
-> a source read, and a committed `poc-review.md` verdict — and it never runs on the AI VM or the
-> orchestrator. The auditor independently re-checks both and can `reject` on safety alone.
+> a source read, and a committed `poc-review.md` verdict — and it never runs on analyst21 or the
+> orchestrator, only on the isolated target. The auditor independently re-checks both and can `reject` on safety alone.
 
 ## 0a. Pick the mode first — full verification, or adopt-and-measure?
 
@@ -34,9 +35,9 @@ are pinned to a commit, 75% of them to June 2023, and 2 of 6 sampled pins no lon
 ## 0. Read context
 - `tools/<id>/metadata.json` — `categories`, `attack_techniques`, `usage`, `detection`, `os`.
 - Choose target + scenario:
-  - Windows / local tools → target **VM 104** (Windows).
-  - Linux tools → **VM 103** (Ubuntu) or **VM 100** (Kali).
-  - Remote C2 / attacker→target → attacker = **Kali 100**, target = 104/103.
+  - Windows / local tools → target **win10inv (VM 120)**.
+  - Linux tools → a vmbr1 Linux LXC target or **kali (VM 100)** itself (no `linux_verify_baseline` built yet — see lab-capabilities.md).
+  - Remote C2 / attacker→target → attacker = **kali (VM 100, `192.168.4.50`)**, target = win10inv / a Linux LXC.
   - Dangerous / destructive / live-C2 → prefer the airgapped **vmbr2 detonation VM** (once it
     exists); until then use an existing VM you can snapshot + roll back.
 
@@ -77,10 +78,13 @@ verify along a realistic operator flow so the resulting detections are practical
 ## 4. Collect telemetry (all five dimensions)
 - Windows: run `C:\Tools\collect-run.ps1 -StartUtc <start> -EndUtc <end> -OutDir <dir>` for the
   endpoint EVTX/JSON; `lab-pull` to the repo.
-- **Network dimension (NSM)** — for any tool with network activity (C2, downloaders, scanners),
+- **Network dimension (NSM)** — *not available in .21 yet: no NSM (Zeek/Suricata) host is built, so
+  the steps in this bullet are currently skipped.* Record network signals from the endpoint instead
+  (Sysmon EID 3 `network_connection` + EID 22 `dns_query`), and mark any Zeek/Suricata rule
+  `not-testable` with `measured: false`. When the NSM host exists, for any tool with network activity
   capture a **FULL packet pcap** on the target around the run (`pktmon start --capture --pkt-size 0
-  -f cap.etl` → `pktmon stop` → `pktmon pcapng cap.etl -o cap.pcapng`), `lab-pull` the `.pcapng`, then
-  run **`~/bin/nsm-analyze <cap.pcapng> <outdir>`** (NSM VM 106: Zeek + Suricata). This yields Zeek
+  -f cap.etl` → `pktmon stop` → `pktmon pcapng cap.etl -o cap.pcapng`), pull the `.pcapng`, then
+  run **`~/bin/nsm-analyze <cap.pcapng> <outdir>`** (Zeek + Suricata). This yields Zeek
   `conn/http/ssl(JA3/JARM)/dns/x509` logs and Suricata `eve.json` alerts — the real substrate for
   network-dimension detection (endpoint EID 3/22 alone can't express JA3, HTTP profile, or beacon
   periodicity).
@@ -177,9 +181,10 @@ Add a short `tools/<id>/verification/README.md`.
 - **Roll the target back to `win_verify_baseline`** (removes the tool + its traces).
 
 ## 8. Audit gate — REQUIRED before merge
-No verification merges unaudited. The author does not grade the author: the gate runs on the audit
-VM (107) where the harness, the corpora and an auditor that is a **different model** live, and it
-returns a verdict the author cannot overrule. How the gate is built and what each knob does:
+No verification merges unaudited. The author does not grade the author: the gate runs on the
+auditor VM (`ruleaudit21`, VM 131) where the `/opt/audit` harness, the corpora and an auditor that
+is a **different model** (Claude, vs the Codex author) live, and it returns a verdict the author
+cannot overrule. How the gate is built and what each knob does:
 `audit/README.md`.
 
 Run one iteration (from the orchestrator, detached — it takes tens of minutes):
@@ -217,8 +222,8 @@ only a new positive sample or a non-EVTX test can. Do not route them back to the
 - **light** — rule text edits only. Apply the reconciled values from `precision/precision-input.md`
   (`fp_likelihood = max(measured floor, auditor judgement)`; a rule may never declare itself more
   precise than it measured). Dispatch to the author as a text fix; no lab run.
-- **heavy** — scenario coverage/realism gaps needing a NEW verification run. Roll 104 back to
-  `win_verify_baseline` first, and before running decide explicitly which gaps are verified **now**
+- **heavy** — scenario coverage/realism gaps needing a NEW verification run. Roll win10inv (VM 120)
+  back to `win_verify_baseline` first, and before running decide explicitly which gaps are verified **now**
   and which are recorded as **future scenarios** in `scenarios.md`. State that split in the PR.
 - **safety** — fix the scenario itself (re-host the destination inside `192.168.1.0/24`, add the
   missing `poc-review.md`, supply the `check-lab-scope.py` evidence) and re-run. Never edit a
@@ -249,17 +254,19 @@ closes the regress instead:
 A PASS is a statement about one tree. A PASS quoted next to a different tree is not evidence.
 
 ## Guardrails
-- **RULE 1 — nothing outside the lab.** Attack traffic targets `192.168.1.0/24` only; the
+- **RULE 1 — nothing outside the lab.** Attack traffic targets only the lab-owned segments in
+  [`../NETWORK.md`](../NETWORK.md) (`192.168.1.0/24`, `192.168.4.0/24`, `10.10.10.0/24`); the
   management network `10.9.0.0/24` and every public address are forbidden as destinations. Host
-  payloads, stagers and C2 on Kali (VM 100) — never fetch a payload from a public URL during a run.
+  payloads, stagers and C2 on kali (`192.168.4.50`) — never fetch a payload from a public URL during a run.
   Declare a **Scope** section in `scenarios.md`, gate it with `safety/check-scenario-scope.py`
   before executing, and prove it afterwards with `safety/check-lab-scope.py` (must read `PASS`).
   A run that contacted anything outside the lab is a failure: stop, roll back, report it.
 - **RULE 2 — review third-party code before running it.** Record source URL, commit and SHA-256;
   run `safety/poc-triage.py`; read the source; treat compiled/obfuscated artefacts as
-  unknown-malicious and analyse them on REMnux (VM 105); re-point every hard-coded endpoint into
-  the lab; commit `poc-review.md` with a verdict. Dependency installs execute code — do them on the
-  isolated target too, never on VM 102/108.
-- Never run the live tool on the AI VM itself — only on the isolated target.
+  unknown-malicious and analyse them statically (dynamic detonation of real samples is a separate
+  malware-RE track); re-point every hard-coded endpoint into the lab; commit `poc-review.md` with a
+  verdict. Dependency installs execute code — do them on the isolated target too, never on analyst21
+  or the orchestrator.
+- Never run the live tool on analyst21 or the orchestrator — only on the isolated target.
 - Snapshot before, roll back after. Document any Defender/AV changes as env setup.
 - Sanitize committed evidence — no real credentials, tokens, or unrelated host data.

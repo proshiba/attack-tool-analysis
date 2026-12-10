@@ -1,12 +1,21 @@
 # Playbook: Prepare a Linux target for attack-tool verification
 
-Audience: the lab orchestrator (Codex on the AI VM). Goal: bring the Linux
-analysis VM to a clean, rollback-capable, verification-grade baseline whose
+> **.21 status (read first):** this playbook describes the *earlier* lab's Linux baseline (an Ubuntu
+> VM 103 at `192.168.1.51`, kali at `192.168.1.50`). In the current .21 lab the Linux targets are the
+> vmbr1 LXCs (`web-01`/`app-01`/`db-01`/`wp-01`, `192.168.1.60`–`.63`) and **no `linux_verify_baseline`
+> is built yet** — concrete VM IDs, addresses and the Sysmon-for-Linux/auditd instrumentation will be
+> assigned when it is stood up. The *method* below still applies; treat the specific VM numbers and
+> addresses as the earlier lab's until this is rebuilt. See [`../NETWORK.md`](../NETWORK.md) and
+> `lab-capabilities.md`. kali is now `192.168.4.50`.
+
+Audience: the orchestrator (Claude @ orchestrator21), which holds the Proxmox token. Goal: bring a
+Linux target to a clean, rollback-capable, verification-grade baseline whose
 telemetry can support Linux Sigma rules and process-attributed network claims.
 
 This playbook provisions instrumentation only. It does not install or run an
 attack tool. The absolute rules in `playbooks/lab-safety-rules.md` apply: any
-future tool-generated traffic may target only `192.168.1.0/24`.
+future tool-generated traffic may target only the lab-owned segments in `../NETWORK.md`
+(`192.168.1.0/24`, `192.168.4.0/24`, `10.10.10.0/24`).
 
 ## Inputs and final state
 

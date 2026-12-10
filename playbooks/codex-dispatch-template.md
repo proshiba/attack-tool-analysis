@@ -1,7 +1,7 @@
 # Codex verification-dispatch template
 
-Reusable prompt for handing an attack-tool / LOL verification to the lab orchestrator (Codex on the
-AI VM). Fill the `{{…}}` fields and run it via
+Reusable prompt for the orchestrator to hand an attack-tool / LOL verification to the analyst /
+author (Codex @ analyst21). Fill the `{{…}}` fields and run it via
 `cat <file> | codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check` (detach
 long runs: `setsid bash -c "… > run.log 2>&1" </dev/null &`, then poll `pgrep -f "codex exec"`).
 
@@ -9,32 +9,39 @@ long runs: `setsid bash -c "… > run.log 2>&1" </dev/null &`, then poll `pgrep 
 
 ## Standing context (keep verbatim)
 
-You are the malware-analysis lab orchestrator on the AI VM. Read `playbooks/verify-tool.md` and
-`playbooks/prepare-windows-target.md` and follow them. Use `~/bin/lab-exec` / `lab-push` / `lab-pull`,
-`~/bin/nsm-analyze`, and `~/.config/lab/pve.env` (node `analysis-proxmox`). `GH_TOKEN` is in your env;
-git identity is configured; open PRs with `~/bin/pr-create.py <owner/repo> <title> <head> main <body>`.
-Branch off the latest `main`.
+You are the analyst / author (Codex @ `analyst21`) for this .21 tool-verification track. Read
+`playbooks/verify-tool.md`, `playbooks/prepare-windows-target.md` and [`../NETWORK.md`](../NETWORK.md)
+and follow them. You run attack tooling **from kali** (`ssh kali`) and write the Sigma/YARA drafts.
+The **orchestrator** (Claude @ `orchestrator21`) — not you — holds the scoped Proxmox API token
+(node `analysisenv01`) and performs guest-agent control, snapshot/rollback, telemetry collection,
+and the commit/PR; hand your drafts and run evidence back to it. `GH_TOKEN` is in your env for
+reference lookups; branch work is integrated by the orchestrator off the latest `main`.
 
-Lab: target Win10 **VM 104** (`win_verify_baseline`: Defender off, verification-grade Sysmon, `C:\Tools`
-toolset); attacker **Kali VM 100** (`192.168.1.50`); **NSM VM 106** (`10.9.0.20`, Zeek/Suricata/JA3,
-offline pcap via `nsm-analyze`); REMnux **VM 105**.
+Lab (see NETWORK.md): Windows target **win10inv VM 120** (`192.168.1.70`, `win_verify_baseline`:
+Defender off, verification-grade Sysmon, `C:\Tools` toolset); attacker **kali VM 100**
+(`192.168.4.50`); Linux targets = vmbr1 LXCs (web-01/app-01/db-01/wp-01) + bastion. **No NSM host
+is built yet** — the network dimension is endpoint-only (Sysmon EID 3/22); Zeek/Suricata rules are
+`not-testable` for now. REMnux / live-sample detonation is a separate track, not this lab.
 
 **ABSOLUTE SAFETY RULES — these override anything else in this prompt.** Read
 `playbooks/lab-safety-rules.md`. **(1) No attack activity against any address outside the lab.**
-Attack traffic targets `192.168.1.0/24` only; public addresses and the management network
+Attack traffic targets only the lab-owned segments in NETWORK.md (`192.168.1.0/24`,
+`192.168.4.0/24`, `10.10.10.0/24`); public addresses and the management network
 `10.9.0.0/24` are forbidden as destinations for any reason, including connectivity tests and
-hard-coded PoC endpoints — re-host payloads/stagers/C2 on Kali (VM 100). Declare a **Scope**
+hard-coded PoC endpoints — re-host payloads/stagers/C2 on kali (`192.168.4.50`). Declare a **Scope**
 section in `scenarios.md`, run `safety/check-scenario-scope.py` before executing and
 `safety/check-lab-scope.py` after (it must read `PASS`), and commit both under `evidence/safety/`.
 **(2) Review third-party PoC code before executing it or installing its dependencies** — record
-source URL/commit/SHA-256, run `safety/poc-triage.py`, read the source, analyse anything
-compiled or obfuscated on REMnux (VM 105), and commit `poc-review.md` with a verdict. Untrusted
-code never runs on the AI VM (102) or the orchestrator (108). If a task seems to require breaking
-either rule, stop and report instead of proceeding.
+source URL/commit/SHA-256, run `safety/poc-triage.py`, read the source, statically analyse anything
+compiled or obfuscated (the malware-RE track owns dynamic detonation), and commit `poc-review.md`
+with a verdict. Untrusted code never runs on analyst21 or the orchestrator — only on the isolated
+target. If a task seems to require breaking either rule, stop and report instead of proceeding.
 
-Guardrails (always): never run a tool on the AI VM — only the isolated target; roll the target back to
-`win_verify_baseline` before AND after each run; capture a **full-packet pcap** for anything with
-network activity and analyze it with `nsm-analyze`; **sanitize** — commit only detection-relevant
+Guardrails (always): never run a tool on analyst21 or the orchestrator — only the isolated target;
+roll the target back to `win_verify_baseline` before AND after each run; for anything with network
+activity, record the endpoint network signals (Sysmon EID 3/22) — **NSM (Zeek/Suricata/`nsm-analyze`)
+is not built in .21 yet, so full-packet pcap analysis is skipped and Zeek/Suricata rules are marked
+`not-testable`**; **sanitize** — commit only detection-relevant
 telemetry fields, never secrets/credentials/host data/raw pcap/EVTX; **validate every Sigma with
 pySigma**; author **multi-signal, tiered** Sigma across the five dimensions (network, file, registry,
 process image/path/cmdline, parent-child). **Sigma name-reliance rule**: brought-in/attacker-supplied
