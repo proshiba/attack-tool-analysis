@@ -1,119 +1,110 @@
 [
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:20:52.0251380Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  43998,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:20:49.800\r\nProcessGuid: {4ae70915-b541-6b1a-9700-000000000600}\r\nProcessId: 2232\r\nImage: C:\\Windows\\System32\\mshta.exe\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 49676\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 192.168.4.50\r\nDestinationHostname: -\r\nDestinationPort: 8080\r\nDestinationPortName: -"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:20:52.0251552Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  43999,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:20:50.146\r\nProcessGuid: {4ae70915-b541-6b1a-9a00-000000000600}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 49677\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 192.168.4.50\r\nDestinationHostname: -\r\nDestinationPort: 8080\r\nDestinationPortName: -"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:20:53.0270939Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44000,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:20:50.503\r\nProcessGuid: {4ae70915-b516-6b1a-3200-000000000600}\r\nProcessId: 2272\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHORITY\\NETWORK SERVICE\r\nProtocol: udp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 62080\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 1.1.1.1\r\nDestinationHostname: one.one.one.one\r\nDestinationPort: 53\r\nDestinationPortName: domain"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:20:53.0271090Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44001,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:20:50.503\r\nProcessGuid: {4ae70915-b516-6b1a-3200-000000000600}\r\nProcessId: 2272\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHORITY\\NETWORK SERVICE\r\nProtocol: udp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 63311\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 1.1.1.1\r\nDestinationHostname: one.one.one.one\r\nDestinationPort: 53\r\nDestinationPortName: domain"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:20:53.0271229Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44002,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:20:51.019\r\nProcessGuid: {4ae70915-b541-6b1a-9a00-000000000600}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 49678\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 192.168.4.50\r\nDestinationHostname: -\r\nDestinationPort: 8080\r\nDestinationPortName: -"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:20:53.5117251Z",
-        "event_id":  22,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44003,
-        "message":  "Dns query:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:20:51.025\r\nProcessGuid: {4ae70915-b541-6b1a-9a00-000000000600}\r\nProcessId: 3204\r\nQueryName: clickfix-stage3.lab\r\nQueryStatus: 9003\r\nQueryResults: type:  6 a.root-servers.net;\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nUser: NT AUTHORITY\\SYSTEM"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:20:53.5118637Z",
-        "event_id":  22,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44004,
-        "message":  "Dns query:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:20:51.929\r\nProcessGuid: {4ae70915-b517-6b1a-4e00-000000000600}\r\nProcessId: 3292\r\nQueryName: 50.4.168.192.in-addr.arpa.\r\nQueryStatus: 9003\r\nQueryResults: -\r\nImage: C:\\Windows\\Sysmon64.exe\r\nUser: NT AUTHORITY\\SYSTEM"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:20:54.0291036Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44005,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:20:51.811\r\nProcessGuid: {4ae70915-b516-6b1a-3200-000000000600}\r\nProcessId: 2272\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHORITY\\NETWORK SERVICE\r\nProtocol: udp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 65009\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 1.1.1.1\r\nDestinationHostname: one.one.one.one\r\nDestinationPort: 53\r\nDestinationPortName: domain"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:21:02.3395527Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44328,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:21:00.088\r\nProcessGuid: {4ae70915-b54b-6b1a-9c00-000000000600}\r\nProcessId: 4308\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 49679\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 192.168.4.50\r\nDestinationHostname: -\r\nDestinationPort: 8080\r\nDestinationPortName: -"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:21:02.3395689Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44329,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:21:00.125\r\nProcessGuid: {4ae70915-b54b-6b1a-9c00-000000000600}\r\nProcessId: 4308\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 49680\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 192.168.4.50\r\nDestinationHostname: -\r\nDestinationPort: 8080\r\nDestinationPortName: -"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:21:09.8656966Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44669,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:21:07.872\r\nProcessGuid: {4ae70915-b553-6b1a-a000-000000000600}\r\nProcessId: 3332\r\nImage: C:\\Windows\\System32\\curl.exe\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 49681\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 192.168.4.50\r\nDestinationHostname: -\r\nDestinationPort: 8080\r\nDestinationPortName: -"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:21:09.8657181Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44670,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:21:08.060\r\nProcessGuid: {4ae70915-b553-6b1a-a100-000000000600}\r\nProcessId: 4060\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 49682\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 192.168.4.50\r\nDestinationHostname: -\r\nDestinationPort: 8080\r\nDestinationPortName: -"
-    },
-    {
-        "channel":  "Microsoft-Windows-Sysmon/Operational",
-        "time_created":  "2026-12-10T14:21:23.6716224Z",
-        "event_id":  3,
-        "provider":  "Microsoft-Windows-Sysmon",
-        "level":  "情報",
-        "record_id":  44698,
-        "message":  "Network connection detected:\r\nRuleName: -\r\nUtcTime: 2026-12-10 14:21:21.510\r\nProcessGuid: {4ae70915-b517-6b1a-4600-000000000600}\r\nProcessId: 3112\r\nImage: C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MpDefenderCoreService.exe\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\nInitiated: true\r\nSourceIsIpv6: false\r\nSourceIp: 192.168.1.70\r\nSourceHostname: WIN10INV\r\nSourcePort: 49683\r\nSourcePortName: -\r\nDestinationIsIpv6: false\r\nDestinationIp: 52.123.129.14\r\nDestinationHostname: -\r\nDestinationPort: 443\r\nDestinationPortName: https"
-    }
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:05.9132454Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:03.863\nProcessGuid: {4ae70915-c053-6b1a-9500-000000000600}\nProcessId: 5480\nImage: C:\\Windows\\System32\\mshta.exe\nUser: NT AUTHORITY\\SYSTEM\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49677\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 192.168.4.50\nDestinationHostname: -\nDestinationPort: 8080\nDestinationPortName: -"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:05.9132612Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:04.206\nProcessGuid: {4ae70915-c053-6b1a-9800-000000000600}\nProcessId: 5604\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nUser: NT AUTHORITY\\SYSTEM\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49678\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 192.168.4.50\nDestinationHostname: -\nDestinationPort: 8080\nDestinationPortName: -"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 22,
+  "time_created": "2026-12-10T15:08:06.5548131Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:05.095\nProcessGuid: {4ae70915-c053-6b1a-9800-000000000600}\nProcessId: 5604\nQueryName: clickfix-stage3.lab\nQueryStatus: 9003\nQueryResults: type:  6 a.root-servers.net;\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:06.9305187Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:04.550\nProcessGuid: {4ae70915-c039-6b1a-3300-000000000600}\nProcessId: 2308\nImage: C:\\Windows\\System32\\svchost.exe\nUser: NT AUTHORITY\\NETWORK SERVICE\nProtocol: udp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 62466\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 1.1.1.1\nDestinationHostname: one.one.one.one\nDestinationPort: 53\nDestinationPortName: domain"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:06.9305355Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:04.551\nProcessGuid: {4ae70915-c039-6b1a-3300-000000000600}\nProcessId: 2308\nImage: C:\\Windows\\System32\\svchost.exe\nUser: NT AUTHORITY\\NETWORK SERVICE\nProtocol: udp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 56056\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 1.1.1.1\nDestinationHostname: one.one.one.one\nDestinationPort: 53\nDestinationPortName: domain"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 22,
+  "time_created": "2026-12-10T15:08:07.5563310Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:05.977\nProcessGuid: {4ae70915-c03a-6b1a-4c00-000000000600}\nProcessId: 3264\nQueryName: 50.4.168.192.in-addr.arpa.\nQueryStatus: 9003\nQueryResults: -\nImage: C:\\Windows\\Sysmon64.exe\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:07.9318955Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:05.088\nProcessGuid: {4ae70915-c053-6b1a-9800-000000000600}\nProcessId: 5604\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nUser: NT AUTHORITY\\SYSTEM\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49679\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 192.168.4.50\nDestinationHostname: -\nDestinationPort: 8080\nDestinationPortName: -"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:07.9319155Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:05.855\nProcessGuid: {4ae70915-c039-6b1a-3300-000000000600}\nProcessId: 2308\nImage: C:\\Windows\\System32\\svchost.exe\nUser: NT AUTHORITY\\NETWORK SERVICE\nProtocol: udp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49937\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 1.1.1.1\nDestinationHostname: one.one.one.one\nDestinationPort: 53\nDestinationPortName: domain"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:16.2233309Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:14.080\nProcessGuid: {4ae70915-c05d-6b1a-9b00-000000000600}\nProcessId: 5856\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nUser: NT AUTHORITY\\SYSTEM\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49680\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 192.168.4.50\nDestinationHostname: -\nDestinationPort: 8080\nDestinationPortName: -"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:16.2233462Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:14.117\nProcessGuid: {4ae70915-c05d-6b1a-9b00-000000000600}\nProcessId: 5856\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nUser: NT AUTHORITY\\SYSTEM\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49681\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 192.168.4.50\nDestinationHostname: -\nDestinationPort: 8080\nDestinationPortName: -"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:24.0205665Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:21.927\nProcessGuid: {4ae70915-c065-6b1a-9f00-000000000600}\nProcessId: 6096\nImage: C:\\Windows\\System32\\curl.exe\nUser: NT AUTHORITY\\SYSTEM\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49682\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 192.168.4.50\nDestinationHostname: -\nDestinationPort: 8080\nDestinationPortName: -"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:24.0205838Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:22.114\nProcessGuid: {4ae70915-c065-6b1a-a000-000000000600}\nProcessId: 6120\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nUser: NT AUTHORITY\\SYSTEM\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49683\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 192.168.4.50\nDestinationHostname: -\nDestinationPort: 8080\nDestinationPortName: -"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:38.8551682Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:35.955\nProcessGuid: {00000000-0000-0000-0000-000000000000}\nProcessId: 5148\nImage: <unknown process>\nUser: -\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49684\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 192.168.4.50\nDestinationHostname: -\nDestinationPort: 79\nDestinationPortName: finger"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 22,
+  "time_created": "2026-12-10T15:08:44.5197751Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:42.645\nProcessGuid: {4ae70915-c03a-6b1a-4500-000000000600}\nProcessId: 3076\nQueryName: settings-win.data.microsoft.com\nQueryStatus: 0\nQueryResults: type:  5 atm-settingsfe-prod-geo2.trafficmanager.net;type:  5 settings-prod-sea-2-rp.southeastasia.cloudapp.azure.com;::ffff:20.157.126.71;\nImage: C:\\Windows\\System32\\svchost.exe\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:44.6293212Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:42.517\nProcessGuid: {4ae70915-c039-6b1a-3300-000000000600}\nProcessId: 2308\nImage: C:\\Windows\\System32\\svchost.exe\nUser: NT AUTHORITY\\NETWORK SERVICE\nProtocol: udp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 64749\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 1.1.1.1\nDestinationHostname: one.one.one.one\nDestinationPort: 53\nDestinationPortName: domain"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:44.6293386Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:42.644\nProcessGuid: {4ae70915-c03a-6b1a-4500-000000000600}\nProcessId: 3076\nImage: C:\\Windows\\System32\\svchost.exe\nUser: NT AUTHORITY\\SYSTEM\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 49685\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 20.157.126.71\nDestinationHostname: -\nDestinationPort: 443\nDestinationPortName: https"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 22,
+  "time_created": "2026-12-10T15:08:46.5854414Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:44.636\nProcessGuid: {4ae70915-c03a-6b1a-4c00-000000000600}\nProcessId: 3264\nQueryName: 71.126.157.20.in-addr.arpa.\nQueryStatus: 9003\nQueryResults: -\nImage: C:\\Windows\\Sysmon64.exe\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 3,
+  "time_created": "2026-12-10T15:08:46.6476768Z",
+  "message": "RuleName: -\nUtcTime: 2026-12-10 15:08:44.509\nProcessGuid: {4ae70915-c039-6b1a-3300-000000000600}\nProcessId: 2308\nImage: C:\\Windows\\System32\\svchost.exe\nUser: NT AUTHORITY\\NETWORK SERVICE\nProtocol: udp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 192.168.1.70\nSourceHostname: WIN10INV\nSourcePort: 57261\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 1.1.1.1\nDestinationHostname: one.one.one.one\nDestinationPort: 53\nDestinationPortName: domain"
+ }
 ]

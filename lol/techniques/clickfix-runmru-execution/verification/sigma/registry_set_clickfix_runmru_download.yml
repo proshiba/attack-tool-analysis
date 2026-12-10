@@ -34,6 +34,7 @@ detection:
       - 'iwr '
       - 'curl '
       - 'curl.exe'
+      - 'finger '
       - 'certutil'
       - 'bitsadmin'
       - '.hta'
@@ -47,13 +48,13 @@ falsepositives:
   - An administrator or developer intentionally pastes a downloader or interpreter command into the Run dialog.
   - Software that programmatically seeds RunMRU with command-like test or support content.
 fp_likelihood: low
-recommended_role: alert
 precision_notes: >-
   Manual Run-dialog use of downloaders and interpreters is rare in a clean
   estate, but legitimate administrative paste-and-run activity can match. A
   registry write proves that suspicious text was stored in RunMRU, not by
   itself that a human pasted it or that the command executed. The verified
-  values cover remote HTA, a PowerShell WebClient cradle, cmd plus curl, and
-  an inline mshta vbscript scriptlet; correlate with process creation where
-  possible.
+  values cover remote HTA, a PowerShell WebClient cradle, cmd plus curl, an
+  inline mshta vbscript scriptlet, and a finger-protocol downloader; correlate
+  with process creation where possible.
+recommended_role: alert
 level: high

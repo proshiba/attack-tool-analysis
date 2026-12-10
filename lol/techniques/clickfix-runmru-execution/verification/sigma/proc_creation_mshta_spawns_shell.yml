@@ -27,7 +27,6 @@ falsepositives:
   - Legacy enterprise HTA applications that legitimately launch command shells or script interpreters.
   - Administrative or software-deployment HTAs that delegate work to a child interpreter.
 fp_likelihood: medium
-recommended_role: hunt
 precision_notes: >-
   An interpreter child of mshta is unusual and merits investigation, but
   legacy HTA automation can exhibit this exact lineage. Validate the mshta
@@ -36,4 +35,13 @@ precision_notes: >-
   file inside mshta and spawns no interpreter child, so it does not match this
   rule; the RunMRU registry rule is the backstop for that demonstrated blind
   spot.
+recommended_role: hunt
 level: medium
+upstream:
+  source: SigmaHQ/sigma
+  rule_title: Suspicious Child Process Of Mshta.EXE
+  relationship: equivalent-portable-complement
+  note: >-
+    SigmaHQ already ships equivalent mshta suspicious-child process coverage.
+    This local rule is retained as a portable complementary hunt for the
+    verified lineage; it is not claimed as novel coverage.
