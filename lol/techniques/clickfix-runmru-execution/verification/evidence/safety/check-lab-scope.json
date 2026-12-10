@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "rule": "SAFETY RULE 1 - attack activity never leaves the isolated lab",
+  "claim": "no traffic attributable to the declared attack left the lab, and everything else that did is in the manifest",
+  "allowed_networks": [
+    "192.168.1.0/24",
+    "192.168.4.0/24"
+  ],
+  "allowed_domains": [
+    "lab"
+  ],
+  "management_networks": [
+    "10.9.0.0/24"
+  ],
+  "declared_tool_images": [
+    "mshta.exe",
+    "powershell.exe"
+  ],
+  "inputs": {
+    "zeek_dir": "/tmp/claude-1000/-home-analyst-lab-orchestration/5ae4427e-7416-43cd-8e7d-faa337260aa5/scratchpad/empty-zeek",
+    "sysmon_json": "lol/techniques/clickfix-runmru-execution/verification/evidence/safety/net-events.json",
+    "operator_logs": [
+      "lol/techniques/clickfix-runmru-execution/verification/evidence/safety/kali-callback.log"
+    ],
+    "sysmon_eid3_events_read": 9,
+    "sysmon_eid22_events_read": 2,
+    "attributed_destinations": 0,
+    "attribution_available": false
+  },
+  "capture_scale": {
+    "conn_log_rows": 0,
+    "off_lab_destinations": 0,
+    "note": "a capture pre-filtered to in-lab traffic cannot show an off-lab destination, so 0 here proves nothing on its own - never filter the input"
+  },
+  "violation_count": 0,
+  "violations": [],
+  "manifest_count": 0,
+  "manifest": [],
+  "verdict": "PASS"
+}

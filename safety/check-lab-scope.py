@@ -329,6 +329,29 @@ def main() -> None:
                               "no process attribution available - recorded, not judged")
             manifest.append(record)
 
+    # 3b. Without an NSM/zeek capture there are no conn.log flows, so the loop above judges
+    #     nothing and the EID 3 attribution built from Sysmon goes unused - a run then passes
+    #     by judging zero destinations, which proves nothing. Judge EID 3 connections directly:
+    #     an off-lab destination opened by a declared tool is a violation; any other off-lab
+    #     EID 3 destination (OS telemetry) is recorded in the manifest, not judged. Destinations
+    #     already covered by a zeek flow above are skipped to avoid double-counting.
+    zeek_destinations = {entry["destination"] for entry in flows.values()}
+    for dst, images in sorted(attribution.items()):
+        if not dst or contained(dst, ignored) or contained(dst, allow) or dst in zeek_destinations:
+            continue
+        imgs = sorted(images)
+        scope = "management-plane" if contained(dst, management) else "outside-lab"
+        record = {"check": "sysmon-eid3", "scope": scope, "destination": dst,
+                  "attributed_images": imgs, "source": "sysmon-eid3 (no zeek capture)"}
+        attack = [image for image in imgs if matches_tool(image, tools)]
+        if attack:
+            violations.append({**record, "severity": "critical", "attack_images": attack,
+                               "note": f"attack traffic: {', '.join(attack)} reached off-lab {dst} (Sysmon EID 3)"})
+        else:
+            record["severity"] = "info"
+            record["note"] = "off-lab EID 3 connection not attributed to a declared tool - recorded, not judged"
+            manifest.append(record)
+
     # 4. DNS. A name asked of the in-lab resolver sends nothing outside, so what matters is
     #    whether a DECLARED TOOL asked for an off-lab name - which EID 22 attributes directly.
     for image, query in dns_by_image:

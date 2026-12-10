@@ -1,0 +1,50 @@
+title: Suspicious Downloader or Interpreter Command Stored in RunMRU
+id: 0c347885-7a37-4788-903c-03f84b34cada
+status: experimental
+description: >-
+  Detects a Windows Run dialog MRU value containing a downloader, script
+  interpreter, remote URL, or related execution token. This records a durable
+  execution-provenance artifact used by ClickFix-style copy-and-paste chains,
+  independent of the user SID or registry hive.
+author: Codex (analyst21)
+date: 2026-12-10
+tags:
+  - attack.t1204.002
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_path:
+    TargetObject|contains: '\Explorer\RunMRU'
+  selection_command:
+    Details|contains:
+      - 'mshta'
+      - 'powershell'
+      - 'pwsh'
+      - 'http://'
+      - 'https://'
+      - '-enc'
+      - '-ec '
+      - 'EncodedCommand'
+      - 'IEX'
+      - 'Invoke-'
+      - 'iwr '
+      - 'curl '
+      - 'certutil'
+      - 'bitsadmin'
+      - '.hta'
+      - 'cmd /c'
+      - 'cmd.exe /c'
+  condition: selection_path and selection_command
+falsepositives:
+  - An administrator or developer intentionally pastes a downloader or interpreter command into the Run dialog.
+  - Software that programmatically seeds RunMRU with command-like test or support content.
+fp_likelihood: low
+recommended_role: alert
+precision_notes: >-
+  Manual Run-dialog use of downloaders and interpreters is rare in a clean
+  estate, but legitimate administrative paste-and-run activity can match. A
+  registry write proves that suspicious text was stored in RunMRU, not by
+  itself that a human pasted it or that the command executed; correlate with
+  process creation where possible.
+level: high
