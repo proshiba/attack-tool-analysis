@@ -34,7 +34,8 @@ forbidden as a destination for any tool-generated traffic (see RULE 1).
 ## OPNsense (VM 122) — egress firewall / router
 
 - Interfaces: **WAN = vmbr0 / LAN = vmbr1 (`.1.1`) / OPT2 = vmbr2 (`.4.1`)**.
-- Outbound: **WAN → WireGuard → Proton JP** (anonymised egress `45.87.213.220` / M247).
+- Outbound: **WAN → WireGuard → Proton JP** (an anonymised commercial VPN endpoint; the concrete
+  egress IP is intentionally omitted from this public repo).
 - **kali (vmbr2) and the targets (vmbr1) are not L2-adjacent** → all traffic between them, and all
   outbound, is **forced through OPNsense** (every packet is observable — the raw material for
   detection rules).
