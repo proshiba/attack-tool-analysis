@@ -14,7 +14,9 @@
   ],
   "declared_tool_images": [
     "mshta.exe",
-    "powershell.exe"
+    "powershell.exe",
+    "cmd.exe",
+    "curl.exe"
   ],
   "inputs": {
     "zeek_dir": "/tmp/claude-1000/-home-analyst-lab-orchestration/5ae4427e-7416-43cd-8e7d-faa337260aa5/scratchpad/empty-zeek",
@@ -22,10 +24,10 @@
     "operator_logs": [
       "lol/techniques/clickfix-runmru-execution/verification/evidence/safety/kali-callback.log"
     ],
-    "sysmon_eid3_events_read": 9,
+    "sysmon_eid3_events_read": 11,
     "sysmon_eid22_events_read": 2,
-    "attributed_destinations": 0,
-    "attribution_available": false
+    "attributed_destinations": 3,
+    "attribution_available": true
   },
   "capture_scale": {
     "conn_log_rows": 0,
@@ -34,7 +36,30 @@
   },
   "violation_count": 0,
   "violations": [],
-  "manifest_count": 0,
-  "manifest": [],
+  "manifest_count": 2,
+  "manifest": [
+    {
+      "check": "sysmon-eid3",
+      "scope": "outside-lab",
+      "destination": "1.1.1.1",
+      "attributed_images": [
+        "C:\\Windows\\System32\\svchost.exe"
+      ],
+      "source": "sysmon-eid3 (no zeek capture)",
+      "severity": "info",
+      "note": "off-lab EID 3 connection not attributed to a declared tool - recorded, not judged"
+    },
+    {
+      "check": "sysmon-eid3",
+      "scope": "outside-lab",
+      "destination": "52.123.129.14",
+      "attributed_images": [
+        "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MpDefenderCoreService.exe"
+      ],
+      "source": "sysmon-eid3 (no zeek capture)",
+      "severity": "info",
+      "note": "off-lab EID 3 connection not attributed to a declared tool - recorded, not judged"
+    }
+  ],
   "verdict": "PASS"
 }

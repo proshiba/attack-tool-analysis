@@ -1,0 +1,46 @@
+title: Command Shell Child Downloads HTTP Content to a File
+id: 3e8cf155-f859-4190-9f9b-d6febbe91de7
+status: experimental
+description: >-
+  Detects a process launched by the Windows command shell whose command line
+  combines an HTTP or HTTPS URL with an argument used to write retrieved
+  content to a local file. The rule is based on parent-child behavior and
+  download arguments rather than a specific downloader filename, and covers
+  the verified ClickFix cmd-to-curl ingress-tool-transfer form.
+author: Codex (analyst21)
+date: 2026-12-10
+tags:
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith: '\cmd.exe'
+  selection_url:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+  selection_file_output:
+    CommandLine|contains:
+      - ' -o '
+      - ' --output '
+      - ' -outfile '
+      - ' /out:'
+      - ' -urlcache '
+      - ' /transfer '
+      - ' /download '
+  condition: selection_parent and selection_url and selection_file_output
+falsepositives:
+  - Build, deployment, or administrative batch jobs that legitimately fetch artifacts to disk.
+  - Software-installation wrappers that launch a download client through cmd.exe.
+fp_likelihood: medium
+recommended_role: hunt
+precision_notes: >-
+  A command-shell child receiving both a remote URL and a file-output switch is
+  suspicious but can occur in legitimate automation. The rule deliberately
+  avoids requiring curl.exe, certutil.exe, or bitsadmin.exe, improving renamed
+  or alternate-client coverage at the cost of broader matches. Validate the
+  destination, written path, signer, subsequent execution, and parent command
+  line before escalation.
+level: medium

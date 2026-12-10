@@ -32,5 +32,8 @@ precision_notes: >-
   An interpreter child of mshta is unusual and merits investigation, but
   legacy HTA automation can exhibit this exact lineage. Validate the mshta
   command line, remote origin, child arguments, signer, and deployment context
-  before escalation.
+  before escalation. The verified Form D inline vbscript scriptlet creates a
+  file inside mshta and spawns no interpreter child, so it does not match this
+  rule; the RunMRU registry rule is the backstop for that demonstrated blind
+  spot.
 level: medium

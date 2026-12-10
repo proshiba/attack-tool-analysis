@@ -27,12 +27,19 @@ detection:
       - '-ec '
       - 'EncodedCommand'
       - 'IEX'
+      - 'New-Object'
+      - 'Net.WebClient'
+      - 'DownloadString'
       - 'Invoke-'
       - 'iwr '
       - 'curl '
+      - 'curl.exe'
       - 'certutil'
       - 'bitsadmin'
       - '.hta'
+      - 'vbscript:'
+      - 'CreateObject'
+      - 'CreateTextFile'
       - 'cmd /c'
       - 'cmd.exe /c'
   condition: selection_path and selection_command
@@ -45,6 +52,8 @@ precision_notes: >-
   Manual Run-dialog use of downloaders and interpreters is rare in a clean
   estate, but legitimate administrative paste-and-run activity can match. A
   registry write proves that suspicious text was stored in RunMRU, not by
-  itself that a human pasted it or that the command executed; correlate with
-  process creation where possible.
+  itself that a human pasted it or that the command executed. The verified
+  values cover remote HTA, a PowerShell WebClient cradle, cmd plus curl, and
+  an inline mshta vbscript scriptlet; correlate with process creation where
+  possible.
 level: high
