@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Verification-grade Sysmon config for win_verify_baseline (attack-tool-analysis / .21 lab).
+
+  Principle (see playbooks/prepare-windows-target.md): a verification VM runs ONE tool briefly
+  in a clean state, so COMPLETENESS beats noise-reduction. Every dimension below is logged
+  UNFILTERED (empty <... onmatch="exclude"/> set = log everything), so a run's telemetry can
+  support Sigma across all five observation dimensions.
+
+  This is the BASELINE: ImageLoad (EID 7) is deliberately NOT collected (high volume, Tier-2).
+  For a verification that makes an image_load claim, apply sysmon-verification-imageload.xml
+  run-scoped instead, prove it, then roll back to win_verify_baseline (do NOT re-take baseline).
+
+  Apply: Sysmon64.exe -accepteula -i sysmon-verification-baseline.xml
+  Update: Sysmon64.exe -c sysmon-verification-baseline.xml
+-->
+<Sysmon schemaversion="4.91">
+  <!-- '*' enables every hashing algorithm supported by this Sysmon build. -->
+  <HashAlgorithms>*</HashAlgorithms>
+  <!-- Required for Event ID 23 (File Delete archived). -->
+  <ArchiveDirectory>Sysmon</ArchiveDirectory>
+  <DnsLookup>False</DnsLookup>
+
+  <EventFiltering>
+    <!-- Empty exclude sets mean that every event in these dimensions is logged. -->
+
+    <!-- Dimension 4/5: process image/path/cmdline + parent-child (EID 1) -->
+    <ProcessCreate onmatch="exclude"></ProcessCreate>
+
+    <!-- Dimension 1: network destinations (EID 3) + DNS (EID 22) - log ALL -->
+    <NetworkConnect onmatch="exclude"></NetworkConnect>
+    <DnsQuery onmatch="exclude"></DnsQuery>
+
+    <!-- Dimension 2: files created / modified / deleted (EID 11 / 23 / 26 / 15) -->
+    <FileCreate onmatch="exclude"></FileCreate>
+    <FileCreateStreamHash onmatch="exclude"></FileCreateStreamHash>
+    <FileDelete onmatch="exclude"></FileDelete>
+    <FileDeleteDetected onmatch="exclude"></FileDeleteDetected>
+
+    <!-- Dimension 3: registry key/value create+delete (12), value set (13), rename (14) -->
+    <RegistryEvent onmatch="exclude"></RegistryEvent>
+
+    <!-- Credential-access depth: keep the focused LSASS ProcessAccess include (EID 10). -->
+    <ProcessAccess onmatch="include">
+      <TargetImage condition="end with">\lsass.exe</TargetImage>
+    </ProcessAccess>
+
+    <!-- Process termination, driver/service load, pipes, WMI: log all (low volume, useful). -->
+    <ProcessTerminate onmatch="exclude"></ProcessTerminate>
+    <DriverLoad onmatch="exclude"></DriverLoad>
+    <CreateRemoteThread onmatch="exclude"></CreateRemoteThread>
+    <RawAccessRead onmatch="exclude"></RawAccessRead>
+    <PipeEvent onmatch="exclude"></PipeEvent>
+    <WmiEvent onmatch="exclude"></WmiEvent>
+
+    <!-- ImageLoad (EID 7): NOT collected in the baseline. Apply the imageload variant run-scoped. -->
+    <ImageLoad onmatch="include">
+      <!-- empty include = log nothing -->
+    </ImageLoad>
+  </EventFiltering>
+</Sysmon>

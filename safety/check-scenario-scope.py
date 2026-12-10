@@ -33,7 +33,11 @@ import re
 import sys
 from pathlib import Path
 
-LAB_IPV4 = re.compile(r"^(192\.168\.1\.|10\.9\.0\.|127\.|0\.0\.0\.0$)")
+# Lab-internal IPv4 prefixes. The .21 lab spans more than one attack-capable segment
+# (NETWORK.md): vmbr1 target LAN 192.168.1.0/24, vmbr2 kali segment 192.168.4.0/24, and
+# vmbr3 secret island 10.10.10.0/24; 10.9.0.0/24 is the AI/mgmt plane. A destination inside
+# any of these is lab-internal; everything else (public) is still a critical finding.
+LAB_IPV4 = re.compile(r"^(192\.168\.1\.|192\.168\.4\.|10\.10\.10\.|10\.9\.0\.|127\.|0\.0\.0\.0$)")
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 URL = re.compile(r"\bhttps?://([A-Za-z0-9.\-]+\.[A-Za-z]{2,})(?::\d+)?(/[^\s)\"'>]*)?")
 SCOPE_HEADING = re.compile(r"^#{1,6}\s*(scope|scope declaration|lab scope)\b", re.IGNORECASE | re.MULTILINE)
