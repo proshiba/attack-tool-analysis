@@ -42,7 +42,7 @@ detection:
       - 'finger'
       - ' | cmd'
       - '|cmd'
-      - '\\'
+      - '\\\\'
       - 'DavWWWRoot'
   selection_alert_iex:
     Details|re: '(?i)(^|[^a-z0-9_])iex([^a-z0-9_]|$)'

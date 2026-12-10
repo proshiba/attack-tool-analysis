@@ -54,7 +54,7 @@ detection:
       - 'finger'
       - ' | cmd'
       - '|cmd'
-      - '\\'
+      - '\\\\'
       - 'DavWWWRoot'
   filter_alert_iex:
     Details|re: '(?i)(^|[^a-z0-9_])iex([^a-z0-9_]|$)'
@@ -70,4 +70,4 @@ precision_notes: >-
   low observed matches would be poorly powered. Values containing the
   companion alert tier's high-confidence constructs are excluded here.
 recommended_role: hunt
-level: medium
+level: low
