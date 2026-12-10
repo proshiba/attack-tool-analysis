@@ -12,13 +12,16 @@ believing the verified flow is the whole technique.
 
 ## The lab
 
-| VM | Role | Verifiable |
+See [`../NETWORK.md`](../NETWORK.md) for the authoritative topology.
+
+| VM/CT | Role | Verifiable |
 |---|---|---|
-| 100 `kali` | attacker, payload/C2 host (`192.168.1.50`) | Linux attacker tooling, staged payloads, lab-hosted C2 |
-| 103 `ubuntu` | Linux target (`linux_verify_baseline`: Sysmon + auditd + tcpdump) | Linux implants, GTFOBins, Linux post-exploitation |
-| 104 `win10` | Windows target (Win10 LTSC, `win_verify_baseline`) | Windows endpoint techniques, LOLBAS, Sysmon telemetry |
-| 105 `remnux` | malware RE | static/dynamic analysis of artefacts |
-| 106 `nsm` | Zeek/Suricata | network dimension, JA3/JARM, beacon periodicity |
+| 100 `kali` (`192.168.4.50`, vmbr2) | attacker, payload/C2 host | Linux attacker tooling, staged payloads, lab-hosted C2 |
+| 120 `win10inv` (`192.168.1.70`, vmbr1) | Windows target (Win10 19045, `win_verify_baseline`) | Windows endpoint techniques, LOLBAS, Sysmon telemetry |
+| 112–115 `web-01`/`app-01`/`db-01`/`wp-01` (vmbr1 LXC, `.60`–`.63`) | Linux targets (intentionally vulnerable) | Linux post-exploitation, GTFOBins, web-app chains — *no verification-grade baseline built yet* |
+| 116 `bastion` (`192.168.1.64` / `10.10.10.10`) | dual-homed pivot (`ip_forward=0`) | lateral movement / pivot to the secret island |
+| 117/118 `web-secret`/`db-secret` (vmbr3, `10.10.10.20/30`) | secret-island targets (no default GW) | deepest-segment / pivot verification |
+| 122 `opnsense` | egress FW / router | forces kali↔target traffic to be observable |
 
 ## Cannot be verified here
 
@@ -29,7 +32,10 @@ believing the verified flow is the whole technique.
 | **A second Windows host** | Windows-to-Windows lateral movement (SMB/WMI/WinRM to a peer) cannot be exercised | not built |
 | **Windows Server** | server-role techniques (IIS/Exchange/AD CS) cannot be exercised | not built |
 | **Cloud tenant / SaaS account** | cloud identity and SaaS abuse cannot be exercised | out of scope |
-| **vmbr2 airgap segment** | fully detonation-isolated runs are not yet possible; bounded runs use snapshot + rollback instead | designed, not built |
+| **NSM host (Zeek/Suricata)** | network-dimension analysis — JA3/JARM, HTTP profile, beacon periodicity, and flow-level off-lab attribution in `check-lab-scope.py` — cannot be performed; network observation is endpoint-only (Sysmon EID 3/22) | **not built yet** (planned) |
+| **Linux verification baseline** | the vmbr1 Linux LXC targets exist, but no instrumented `linux_verify_baseline` (Sysmon-for-Linux + auditd) snapshot is built, so Linux rule verification is not yet reproducible | **not built yet** (planned) |
+| **macOS / REMnux malware RE** | detonation of real samples is a separate track (`malware-analyst`), not this tool-verification lab | out of scope here |
+| **Fully detonation-isolated airgap** | kali's vmbr2 segment is built and isolated behind OPNsense, but a fully air-gapped detonation path is not; bounded runs use snapshot + rollback | snapshot/rollback only |
 
 ## How to use this file
 

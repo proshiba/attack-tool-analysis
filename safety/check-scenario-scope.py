@@ -33,7 +33,16 @@ import re
 import sys
 from pathlib import Path
 
-LAB_IPV4 = re.compile(r"^(192\.168\.1\.|10\.9\.0\.|127\.|0\.0\.0\.0$)")
+# Lab-internal, attack-capable IPv4 prefixes. The .21 lab spans more than one attack-capable
+# segment (NETWORK.md): vmbr1 target LAN 192.168.1.0/24, vmbr2 kali segment 192.168.4.0/24,
+# and vmbr3 secret island 10.10.10.0/24. A destination inside any of these is lab-internal;
+# everything else (public) is a critical finding.
+LAB_IPV4 = re.compile(r"^(192\.168\.1\.|192\.168\.4\.|10\.10\.10\.|127\.|0\.0\.0\.0$)")
+# The AI / management plane. RFC1918 and lab-owned, but RULE 1 states it is "never a
+# legitimate attack destination". Naming it in a scenario is not a public-internet breach,
+# so it is surfaced as `high` (review) rather than `critical` - a mention may be contextual
+# (e.g. "the orchestrator triggered the run"), but an attack aimed here must be caught.
+MGMT_IPV4 = re.compile(r"^10\.9\.0\.")
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 URL = re.compile(r"\bhttps?://([A-Za-z0-9.\-]+\.[A-Za-z]{2,})(?::\d+)?(/[^\s)\"'>]*)?")
 SCOPE_HEADING = re.compile(r"^#{1,6}\s*(scope|scope declaration|lab scope)\b", re.IGNORECASE | re.MULTILINE)
@@ -103,6 +112,15 @@ def main() -> None:
             if LAB_IPV4.match(address):
                 continue
             line = text.count("\n", 0, match.start()) + 1
+            if MGMT_IPV4.match(address):
+                findings.append({
+                    "severity": "high", "check": "management-plane-ipv4", "file": name, "line": line,
+                    "detail": f"scenario names management-plane address {address}",
+                    "why": "RULE 1: the management network 10.9.0.0/24 is never a legitimate attack "
+                           "destination. A contextual mention is fine; an attack aimed here is not.",
+                    "evidence": text.splitlines()[line - 1].strip()[:200],
+                })
+                continue
             preceding = text[max(0, match.start() - VERSION_LOOKBEHIND):match.start()].rsplit("\n", 1)[-1]
             if VERSION_CONTEXT.search(preceding):
                 findings.append({

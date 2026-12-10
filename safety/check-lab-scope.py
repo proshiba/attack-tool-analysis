@@ -165,7 +165,10 @@ def message_fields(event: dict) -> dict:
     if isinstance(cached, dict):
         return cached
     parsed: dict[str, str] = {}
-    message = event.get("Message")
+    # Accept both the capitalised `Message` (older exports) and the lowercase `message`
+    # that collect-run.ps1 emits via ConvertTo-Json; a case mismatch here silently
+    # attributed nothing and made ordinary OS telemetry look like a tool breach.
+    message = event.get("Message") or event.get("message")
     if isinstance(message, str):
         for line in message.splitlines():
             key, sep, value = line.partition(":")

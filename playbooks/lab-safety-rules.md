@@ -13,16 +13,22 @@ an independent auditor re-checks all of it (RULE 3).
 
 ## RULE 1 — No attack activity against any address outside the isolated lab. Ever.
 
-**Attack traffic may only target the analysis network `192.168.1.0/24`.** Target Win10 is
-VM 104; the attacker is Kali VM 100 (`192.168.1.50`); NSM VM 106 observes.
+**Attack traffic may only target the lab-owned, attack-capable segments defined in
+[`../NETWORK.md`](../NETWORK.md): the verification LAN `192.168.1.0/24` (vmbr1), the kali
+segment `192.168.4.0/24` (vmbr2), and the secret island `10.10.10.0/24` (vmbr3).** The
+attacker is kali (`192.168.4.50`); the primary Windows target is win10inv (VM 120,
+`192.168.1.70`); the primary Linux targets are the vmbr1 LXCs. All kali↔target traffic is
+forced through OPNsense, which observes it. (`NETWORK.md` is authoritative — a scenario may
+rely only on a segment documented there; no NSM host is built yet.)
 
 Forbidden without exception, regardless of reason:
 
 - Any **global/public IP address or hostname** as the target of an exploit, payload, scan, brute
   force, callback, beacon, or any other tool-generated traffic — including "just a connectivity
   test", "only one packet", "it's my own VPS", and "the PoC has it hard-coded".
-- The **management network `10.9.0.0/24`** — Proxmox (`10.9.0.1`), the AI VM (102), the
-  orchestrator (108). Private, but never a legitimate attack destination.
+- The **management network `10.9.0.0/24`** — Proxmox (`10.9.0.1`), orchestrator (VM 130),
+  auditor (VM 131), analyst (VM 132). Private and lab-owned, but never a legitimate attack
+  destination.
 - Any host belonging to a third party, a customer, an employer, a cloud provider, or a public
   service, whether or not it is believed to be "vulnerable", "a test instance", or "abandoned".
 
@@ -108,14 +114,16 @@ traps: they do not exploit the target, they exploit the analyst — stealing SSH
    PE/ELF blobs, anti-analysis checks, and hard-coded public endpoints.
 3. **Read the source.** The scan never clears code — it only guarantees the obvious is not missed.
    Anything compiled, packed, minified or obfuscated is **unknown-malicious**: analyse it
-   statically on REMnux (VM 105, Ghidra + GhidraMCP) before it runs, or reject it.
+   statically (Ghidra/GhidraMCP; dynamic detonation of real samples is a separate malware-RE
+   track) before it runs, or reject it.
 4. **Account for every network destination** it contains, and re-point each to the lab (RULE 1).
 5. **Complete `poc-review.md`** — what the code actually does, what was neutralised, the static
    analysis performed, and a verdict: `safe-to-run-in-lab`, `safe-after-modification`, or
    `rejected`. Commit it under `evidence/safety/`.
 
-**Where execution is allowed**: only the isolated target (VM 104 / 103 / 100), snapshot before and
-roll back after. **Never** on the AI VM (102) or the orchestrator (108) — those hold the tokens and
+**Where execution is allowed**: only the isolated target (win10inv VM 120, a vmbr1 Linux LXC, or
+kali VM 100), snapshot before and
+roll back after. **Never** on analyst21 or the orchestrator — those hold the tokens and
 the keys. This includes `pip install`, `npm install`, `go build`, `make`, and running the PoC's own
 test suite: dependency resolution executes code.
 
@@ -127,7 +135,7 @@ credentials or accounts outside the lab, or when its behaviour cannot be explain
 ## RULE 3 — The auditor independently audits scenario safety, and its veto is final.
 
 The author designs the scenarios; a **different model on a different machine** (Claude Code on
-audit VM 107) checks them. Detection quality and safety are judged separately, and safety is
+the auditor VM `ruleaudit21`, VM 131) checks them. Detection quality and safety are judged separately, and safety is
 judged first: a scenario that is unsafe is rejected no matter how good the resulting rules are.
 
 For every scenario the auditor produces a `safety` block alongside its coverage/realism verdict:
