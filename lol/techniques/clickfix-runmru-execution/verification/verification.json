@@ -1,18 +1,24 @@
 {
   "scenario": {
     "id": "clickfix-runmru-execution",
-    "name": "ClickFix execution across remote HTA, PowerShell cradle, cmd downloader, inline mshta, and finger downloader forms",
+    "name": "ClickFix execution across remote HTA, PowerShell cradle, cmd downloader, inline mshta, finger downloader, whitespace/hash padding, and bare-interpreter forms",
     "kind": "technique-verification",
     "iteration": 3,
-    "summary": "A guest-agent trigger modeled five Run-dialog paste forms. Each produced a RunMRU EID 13 value and form-specific endpoint evidence; Form D produced no child or network signal, while Form E added a finger-protocol transfer piped to cmd.",
+    "summary": "Guest-agent triggers modeled seven Run-dialog paste forms across the original A-E run and a merged F-G follow-on. Each produced a RunMRU EID 13 value and form-specific endpoint evidence. Form F supplied the lab's first whitespace/hash-padding positive; Form G finally exercised the bare-interpreter hunt tier without matching the alert tier.",
     "coverage": {
-      "verified": 5,
-      "denominator": 8,
-      "ratio": 0.625,
+      "verified": 7,
+      "denominator": 10,
+      "coverage_ratio": "7/10",
+      "ratio": 0.7,
       "floor": 0.6,
       "result": "pass",
       "open_windows_scenarios": 3
     }
+  },
+  "follow_on_findings": {
+    "padding_positive_sample": "Form F, RunMRU record 48010, is the lab's first positive with 120 spaces followed by a # lure decoy. The clean and prior positive corpora contained no hash-padding sample, so the upstream padding rules were previously ungradeable. The local alert tier matches Form F through its existing constructs; no dedicated local padding rule is shipped in this iteration.",
+    "hunt_tier_now_exercised": "Form G, RunMRU record 53135, matches registry_set_runmru_interpreter_or_lolbin.yml through the bare powershell token and does not match registry_set_clickfix_runmru_download.yml because it has no http, IEX, encoding, mshta-vbscript, finger, or other alert-tier construct. This is the first lab evidence exercising the hunt tier on a value it was built for.",
+    "network": "Forms F and G used local Set-Content only and produced no EID 3 events."
   },
   "environment": {
     "topology_ref": "NETWORK.md",
@@ -78,8 +84,21 @@
         "record_ids": [44738],
         "images": ["finger.exe (attributed by PID 5148 and matching 15:08:35.955Z event time; EID 3 Image is <unknown process>)"],
         "destination": "192.168.4.50:79"
+      },
+      {
+        "form": "F",
+        "record_ids": [],
+        "images": [],
+        "destination": "none observed; local Set-Content only"
+      },
+      {
+        "form": "G",
+        "record_ids": [],
+        "images": [],
+        "destination": "none observed; local Set-Content only"
       }
     ],
+    "follow_on_safety": "Forms F and G produced no EID 3 network events and add nothing off-lab. The committed check-lab-scope.py evidence from the A-E run stands unchanged and remains the authoritative safety record.",
     "off_lab_os_telemetry": {
       "image": "svchost.exe",
       "destination": "public DNS resolvers",
@@ -88,7 +107,7 @@
       "nsm_available": false,
       "manifest_in_supplied_working_copy": false,
       "present_in_clickfix_telemetry_json": false,
-      "provenance_note": "The off-lab attribution is reported from the separate safety manifest and is not re-derived from the supplied 269-event normalized export."
+      "provenance_note": "The off-lab attribution is reported from the separate safety manifest and is not re-derived from the supplied 300-event normalized export."
     }
   },
   "tool": {
@@ -97,13 +116,20 @@
     "trigger": {
       "method": "Proxmox guest agent",
       "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-iter3.ps1",
+      "follow_on_command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1",
       "user": "NT AUTHORITY\\SYSTEM",
       "script_block_record_id": 782,
+      "follow_on_script_block_record_id": 781,
       "lineage_note": "Every top process is parented by the trigger PowerShell, not explorer.exe. The modeled RunMRU values are under HKU\\.DEFAULT, not HKU\\<SID>."
     },
     "run_window_utc": {
       "start": "2026-12-10T15:08:03Z",
       "end": "2026-12-10T15:08:43Z"
+    },
+    "follow_on_run_window_utc": {
+      "start": "2026-12-11T07:29:18Z",
+      "end": "2026-12-11T07:29:31Z",
+      "evidence_merge": "follow-on run merged into evidence/clickfix-telemetry.json"
     },
     "launch_actions": [
       {
@@ -170,6 +196,33 @@
         "network_attribution": "TCP 79 to 192.168.4.50; EID 3 PID 5148 and time 15:08:35.955Z match finger process record 44481",
         "powershell_record_id": 882,
         "file_record_id": 44668
+      },
+      {
+        "form": "F",
+        "name": "whitespace and hash lure padding",
+        "modeled_runmru_command": "powershell -NoProfile -Command \"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'\" [120 spaces] # verify you are human - do not close this window - captcha token 7f3a",
+        "padding_space_count": 120,
+        "runmru_target": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\\f",
+        "runmru_eid13_record_id": 48010,
+        "launch_record_id": 48022,
+        "observed_chain": "one local powershell.exe Set-Content process; the whitespace and hash comment are the Run-box lure-hiding mechanism",
+        "network": "none observed; zero EID 3 events in the follow-on window",
+        "powershell_record_id": 790,
+        "file_record_id": 48275,
+        "attack_id": "T1027.010"
+      },
+      {
+        "form": "G",
+        "name": "bare interpreter / LOLBIN-only paste",
+        "modeled_runmru_command": "powershell -NoProfile -Command \"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\"",
+        "runmru_target": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\\g",
+        "runmru_eid13_record_id": 53135,
+        "launch_record_id": 53137,
+        "observed_chain": "one local powershell.exe Set-Content process",
+        "network": "none observed; zero EID 3 events in the follow-on window",
+        "powershell_record_id": 801,
+        "file_record_id": 53318,
+        "rule_tier_result": "matches registry_set_runmru_interpreter_or_lolbin.yml via the bare powershell token; does not match registry_set_clickfix_runmru_download.yml because no alert-tier construct is present"
       }
     ]
   },
@@ -201,7 +254,7 @@
     {
       "attack_id": "T1204.002",
       "name": "User Execution: Malicious File / malicious-paste track mapping",
-      "forms": ["A", "B", "C", "D", "E"],
+      "forms": ["A", "B", "C", "D", "E", "F", "G"],
       "exercise": "The trigger modeled paste-and-enter by writing each command to RunMRU and launching it. No human GUI paste occurred."
     },
     {
@@ -213,14 +266,20 @@
     {
       "attack_id": "T1059.001",
       "name": "Command and Scripting Interpreter: PowerShell",
-      "forms": ["A", "B", "C", "E"],
-      "exercise": "Forms A, B, and C launched their PowerShell stages directly; Form E's finger response was piped through cmd and launched PowerShell to write the marker."
+      "forms": ["A", "B", "C", "E", "F", "G"],
+      "exercise": "Forms A, B, and C launched their PowerShell stages directly; Form E's finger response was piped through cmd and launched PowerShell; Forms F and G ran local PowerShell Set-Content marker commands."
     },
     {
       "attack_id": "T1105",
       "name": "Ingress Tool Transfer",
       "forms": ["C", "E"],
       "exercise": "Form C used curl to retrieve c.ps1 over HTTP. Form E used finger over TCP 79 to retrieve a benign command stream that cmd executed."
+    },
+    {
+      "attack_id": "T1027.010",
+      "name": "Obfuscated Files or Information: Command Obfuscation",
+      "forms": ["F"],
+      "exercise": "Form F placed 120 spaces before a hash-comment decoy so the real PowerShell Set-Content command was hidden outside the visible Run-box area."
     }
   ],
   "observed_signals": [
@@ -231,7 +290,9 @@
         "B": "RunMRU b EID 13 record 43779: PowerShell IEX/WebClient/DownloadString cradle.",
         "C": "RunMRU c EID 13 record 44080: cmd, curl URL/output, and PowerShell -File command.",
         "D": "RunMRU d EID 13 record 44440: mshta inline vbscript Execute/CreateTextFile command.",
-        "E": "RunMRU e EID 13 record 44471: finger lab@192.168.4.50 piped to cmd."
+        "E": "RunMRU e EID 13 record 44471: finger lab@192.168.4.50 piped to cmd.",
+        "F": "RunMRU f EID 13 record 48010: local PowerShell Set-Content command, 120 spaces, then # verify you are human ... captcha token 7f3a.",
+        "G": "RunMRU g EID 13 record 53135: bare powershell token with local Set-Content and no alert-tier construct; hunt-tier match only."
       }
     },
     {
@@ -241,7 +302,9 @@
         "B": "Sysmon record 43781 and Security record 29467 show the PowerShell cradle.",
         "C": "Sysmon records 44082/44084/44087 and Security records 29470/29472/29473 show cmd -> curl and cmd -> PowerShell.",
         "D": "Sysmon record 44442 and Security record 29479 show one mshta process with no observed child.",
-        "E": "Sysmon records 44473/44481/44482/44489 and Security records 29481/29483/29485 show cmd -> finger and cmd -> cmd -> PowerShell."
+        "E": "Sysmon records 44473/44481/44482/44489 and Security records 29481/29483/29485 show cmd -> finger and cmd -> cmd -> PowerShell.",
+        "F": "Sysmon EID 1 record 48022 shows the local PowerShell Set-Content marker process.",
+        "G": "Sysmon EID 1 record 53137 shows the local PowerShell Set-Content marker process."
       }
     },
     {
@@ -251,7 +314,9 @@
         "B": "EID 3 records 44050/44051 show the cradle PowerShell reaching 192.168.4.50:8080 twice.",
         "C": "EID 3 records 44408/44409 attribute the HTTP transfer to curl and callback to PowerShell at 192.168.4.50:8080.",
         "D": "None observed for Form D's mshta process.",
-        "E": "EID 3 record 44738 shows TCP 79 to 192.168.4.50. PID 5148 and timestamp correlate it to finger record 44481 despite the network event's <unknown process> Image."
+        "E": "EID 3 record 44738 shows TCP 79 to 192.168.4.50. PID 5148 and timestamp correlate it to finger record 44481 despite the network event's <unknown process> Image.",
+        "F": "None observed; the form used local Set-Content only.",
+        "G": "None observed; the form used local Set-Content only."
       },
       "nsm": "none; endpoint EID 3/EID 22 and kali application logs only"
     },
@@ -262,7 +327,9 @@
         "B": "EID 4104 records 851/853 expose the IEX/WebClient cradle and returned benign stage.",
         "C": "EID 4104 record 866 exposes c.ps1 and its benign marker/callback actions.",
         "D": "None for the payload; it executes entirely inside mshta.",
-        "E": "EID 4104 record 882 exposes the finger-delivered Set-Content marker command."
+        "E": "EID 4104 record 882 exposes the finger-delivered Set-Content marker command.",
+        "F": "EID 4104 record 790 exposes the local Set-Content marker command.",
+        "G": "EID 4104 record 801 exposes the local Set-Content marker command."
       }
     },
     {
@@ -272,7 +339,9 @@
         "B": "EID 11 record 44039 is clickfix-marker-B.txt.",
         "C": "EID 11 record 44085 is C:\\Windows\\Temp\\c.ps1; record 44264 is clickfix-marker-C.txt.",
         "D": "EID 11 record 44453 is clickfix-marker-D.txt, written by mshta.",
-        "E": "EID 11 record 44668 is clickfix-marker-E.txt, written by the PowerShell process launched from the finger-to-cmd chain."
+        "E": "EID 11 record 44668 is clickfix-marker-E.txt, written by the PowerShell process launched from the finger-to-cmd chain.",
+        "F": "EID 11 record 48275 is clickfix-marker-F.txt, written by the Form-F PowerShell process.",
+        "G": "EID 11 record 53318 is clickfix-marker-G.txt, written by the Form-G PowerShell process."
       }
     }
   ],
@@ -280,12 +349,12 @@
     {
       "ref": "evidence/clickfix-telemetry.json",
       "format": "JSON array of normalized Windows events",
-      "event_count": 269,
+      "event_count": 300,
       "time_range_utc": {
-        "first": "2026-12-10T15:08:00.1620870Z",
-        "last": "2026-12-10T15:08:44.7426660Z"
+        "first": "2026-12-10T15:08:00.1615089Z",
+        "last": "2026-12-11T07:29:31.4686240Z"
       },
-      "scope_note": "The export includes preflight and post-run confirmation events around the declared 15:08:03Z-15:08:43Z five-form window."
+      "scope_note": "The export includes preflight and post-run confirmation events around the original A-E window and the merged 2026-12-11T07:29:18Z-07:29:31Z F-G follow-on window."
     },
     {
       "ref": "evidence/kali-callback.log",
@@ -324,9 +393,9 @@
       "ref": "sigma/registry_set_clickfix_runmru_download.yml",
       "tier": "precise-alert",
       "status": "experimental",
-      "forms_matched": ["A", "B", "C", "D", "E"],
-      "matching_record_ids": [42803, 43779, 44080, 44440, 44471],
-      "telemetry_result": "matches every verified non-MRUList RunMRU value through an alert-tier construct: A via http://, B via IEX/http://, C via curl/http://, D via mshta vbscript:, and E via bare finger",
+      "forms_matched": ["A", "B", "C", "D", "E", "F"],
+      "matching_record_ids": [42803, 43779, 44080, 44440, 44471, 48010],
+      "telemetry_result": "matches verified non-MRUList RunMRU values A-F through existing alert-tier constructs: A via http://, B via IEX/http://, C via curl/http://, D via mshta vbscript:, E via bare finger, and the new whitespace/hash-padded Form F. It does not match Form G, which has only a bare powershell token and local Set-Content command.",
       "provisional_precision": {
         "fp_likelihood": "low",
         "precision_notes": "The clean corpus contains only about six RunMRU writes and about three human Run-dialog values, so zero matches are weak FP evidence. This tier requires a suspicious construct beyond a bare tool name; its additive value is no-URL Forms D and E, which the upstream level-high ClickFix RunMRU rules structurally miss. Bare interpreter-only values remain in the hunt tier.",
@@ -338,21 +407,22 @@
       "ref": "sigma/registry_set_runmru_interpreter_or_lolbin.yml",
       "tier": "broad-hunt",
       "status": "experimental",
-      "forms_matched": [],
-      "matching_record_ids": [],
+      "forms_matched": ["G"],
+      "matching_record_ids": [53135],
       "forms_not_matched": {
         "A": "Excluded from the hunt tier because the value contains the alert-tier http:// construct.",
         "B": "Excluded from the hunt tier because the value contains alert-tier IEX, DownloadString, Net.WebClient, hidden-window, and http:// constructs.",
         "C": "Excluded from the hunt tier because the value contains alert-tier curl, http://, and -o constructs.",
         "D": "Excluded from the hunt tier because the value contains the alert-tier mshta vbscript: construct.",
-        "E": "Excluded from the hunt tier because the value contains the alert-tier finger and pipe-to-cmd constructs."
+        "E": "Excluded from the hunt tier because the value contains the alert-tier finger and pipe-to-cmd constructs.",
+        "F": "Excluded from the hunt tier because the padded value matches the existing alert tier."
       },
-      "telemetry_result": "The exclusion is intentional: this tier matches bare interpreter or LOLBIN RunMRU values such as powershell.exe\\1, pwsh, cmd, wscript, cscript, rundll32, regsvr32, schtasks, msiexec, or %comspec% only when no alert-tier construct is present.",
+      "telemetry_result": "Form G finally exercises this tier in lab telemetry: record 53135 matches the bare powershell token and is not filtered because it contains no alert-tier construct. Forms A-F are intentionally excluded because they match the alert tier.",
       "provisional_precision": {
         "fp_likelihood": "high",
         "precision_notes": "This is a correlation lead that matches the SharpRDP-style bare powershell.exe\\1 value and routine administrator paste alike; the clean corpus has only about three human RunMRU samples, including cmd.",
         "recommended_role": "hunt",
-        "level": "medium"
+        "level": "low"
       }
     },
     {
@@ -413,10 +483,32 @@
       "source": "SigmaHQ/sigma",
       "rule": "registry_set_runmru_command_execution.yml",
       "rule_id_prefix": "f9d091f6",
-      "forms": ["A", "B", "C", "D", "E"],
+      "forms": ["A", "B", "C", "D", "E", "F", "G"],
       "upstream_level": "low",
       "disposition": "adopt as the broad RunMRU hunt baseline",
-      "coverage_note": "Its broad RunMRU command-token logic already catches all five verified forms; the local additive claim is limited to high-confidence alerting on the no-URL Forms D and E."
+      "coverage_note": "Its broad RunMRU command-token logic catches all seven verified forms; the local additive claim remains the measured precise-alert behavior for suspicious constructs plus the locally exercised hunt-tier behavior for bare Form G."
+    },
+    {
+      "source": "SigmaHQ/sigma",
+      "rules": [
+        {
+          "rule": "registry_set_susp_runmru_space_character.yml",
+          "rule_id_prefix": "7a1b4c5e"
+        },
+        {
+          "rule": "proc_creation_win_susp_clickfix_filefix_whitespace_padding.yml",
+          "rule_id_prefix": "3ae9974a"
+        },
+        {
+          "rule": "proc_creation_win_susp_clickfix_filefix_execution.yml",
+          "rule_id_prefix": "d487ed4a",
+          "hard_requires": "#"
+        }
+      ],
+      "forms": ["F"],
+      "disposition": "upstream, adopt-and-measure",
+      "coverage_note": "Form F is the lab's first hash/whitespace-padding positive sample; neither the clean nor prior positive corpus contained one, so these rules were previously ungradeable.",
+      "local_rule_position": "No dedicated padding rule is shipped locally. Consider it a future enhancement, not part of this iteration."
     },
     {
       "source": "SigmaHQ/sigma",
@@ -475,22 +567,22 @@
   ],
   "open_scenarios": [
     {
-      "name": "genuine interactive Run-dialog paste",
+      "name": "genuine interactive Explorer-parented paste",
       "status": "OPEN",
       "priority": "highest",
       "lab_runnable": true,
-      "reason": "Not yet verified. win10inv has no interactive desktop session; the guest-agent SYSTEM run makes every top process guest-agent-parented and writes RunMRU under HKU\\.DEFAULT instead of HKU\\<SID>.",
+      "reason": "Not yet verified. win10inv currently has no interactive console user; the guest-agent SYSTEM runs make every top process guest-agent-parented and write RunMRU under HKU\\.DEFAULT instead of HKU\\<SID>.",
       "verification_need": "Interactive console paste producing explorer.exe parentage and a user-SID RunMRU value."
     },
     {
-      "name": "WebDAV/UNC map from Run dialog",
+      "name": "WebDAV/UNC mount from Run dialog",
       "status": "OPEN",
       "lab_runnable": true,
-      "reason": "No WebDAV service or UNC share was stood up in this run; this was a skipped step, not a missing capability.",
+      "reason": "No WebDAV service was stood up in these runs; this was a skipped step, not a missing capability.",
       "rule_coverage": "The precise alert tier now includes UNC \\\\ and DavWWWRoot constructs, but this scenario remains unverified."
     },
     {
-      "name": "FileFix / Explorer address-bar paste",
+      "name": "FileFix / address-bar paste",
       "status": "OPEN",
       "lab_runnable": true,
       "reason": "FileFix produces no RunMRU artifact, so both RunMRU tiers are structurally blind.",
@@ -516,9 +608,10 @@
     "No NSM was available, so packet, Zeek, Suricata, HTTP-header, and network User-Agent claims are out of scope.",
     "The guest-agent PowerShell trigger, rather than explorer.exe, is the parent of every top process; modeled RunMRU values are under HKU\\.DEFAULT.",
     "RunMRU EID 13 establishes the registry artifact but does not prove a human paste.",
+    "Form F provides a padding positive, but this repository does not yet ship a dedicated padding rule; upstream adoption and measurement is the next step.",
     "The separate check-lab-scope.py safety manifest is not present in this supplied working copy.",
     "The evidence/payloads/ directory is absent from this supplied working copy; only its SHA256SUMS.txt entries are available."
   ],
-  "verified_at": "2026-12-10T15:08:43Z",
+  "verified_at": "2026-12-11T07:29:31Z",
   "verifier": "Codex (analyst21)"
 }

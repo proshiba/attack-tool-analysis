@@ -2079,5 +2079,262 @@
   "level": "情報",
   "record_id": 899,
   "message": "CommandInvocation(Out-Default): \"Out-Default\"\r\nパラメーター バインド(Out-Default): 名前=\"InputObject\"; 値=\"marker-E=True\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 91e4b6bd-062c-422d-aeac-3fd3535ca930\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command \"marker-E=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-E.txt)\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = 63ecf51f-e27e-424f-803e-a42e022acde2\r\n        パイプライン ID = 1\r\n        コマンド名 = \r\n        コマンドの種類 = Script\r\n        スクリプト名 = \r\n        コマンド パス = \r\n        シーケンス番号 = 30\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 12,
+  "time_created": "2026-12-11T07:29:18.2900710Z",
+  "record_id": 48009,
+  "message": "RuleName: -\nEventType: CreateKey\nUtcTime: 2026-12-11 07:29:18.277\nProcessGuid: {4ae70915-a64e-6b1b-9d00-000000000600}\nProcessId: 5996\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nTargetObject: HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 13,
+  "time_created": "2026-12-11T07:29:18.3127183Z",
+  "record_id": 48010,
+  "message": "RuleName: -\nEventType: SetValue\nUtcTime: 2026-12-11 07:29:18.308\nProcessGuid: {4ae70915-a64e-6b1b-9d00-000000000600}\nProcessId: 5996\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nTargetObject: HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\\f\nDetails: powershell -NoProfile -Command \"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'\"                                                                                                                        # verify you are human - do not close this window - captcha token 7f3a\\1\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 13,
+  "time_created": "2026-12-11T07:29:18.3145152Z",
+  "record_id": 48011,
+  "message": "RuleName: -\nEventType: SetValue\nUtcTime: 2026-12-11 07:29:18.308\nProcessGuid: {4ae70915-a64e-6b1b-9d00-000000000600}\nProcessId: 5996\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nTargetObject: HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\\MRUList\nDetails: f\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 1,
+  "time_created": "2026-12-11T07:29:18.3460702Z",
+  "record_id": 48022,
+  "message": "RuleName: -\nUtcTime: 2026-12-11 07:29:18.345\nProcessGuid: {4ae70915-a64e-6b1b-9e00-000000000600}\nProcessId: 5628\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.19041.3996 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: MicrosoftR WindowsR Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'   #  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \nCurrentDirectory: C:\\Windows\\system32\\\nUser: NT AUTHORITY\\SYSTEM\nLogonGuid: {4ae70915-a63e-6b1b-e703-000000000000}\nLogonId: 0x3e7\nTerminalSessionId: 0\nIntegrityLevel: System\nHashes: SHA1=801262E122DB6A2E758962896F260B55BBD0136A,MD5=2E5A8590CF6848968FC23DE3FA1E25F1,SHA256=9785001B0DCF755EDDB8AF294A373C0B87B2498660F724E76C4D53F9C217C7A3,IMPHASH=3D08F4848535206D772DE145804FF4B6\nParentProcessGuid: {4ae70915-a64e-6b1b-9d00-000000000600}\nParentProcessId: 5996\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\nParentUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 1,
+  "time_created": "2026-12-11T07:29:18.3552933Z",
+  "record_id": 48023,
+  "message": "RuleName: -\nUtcTime: 2026-12-11 07:29:18.354\nProcessGuid: {4ae70915-a64e-6b1b-9f00-000000000600}\nProcessId: 5692\nImage: C:\\Windows\\System32\\conhost.exe\nFileVersion: 10.0.19041.5198 (WinBuild.160101.0800)\nDescription: Console Window Host\nProduct: MicrosoftR WindowsR Operating System\nCompany: Microsoft Corporation\nOriginalFileName: CONHOST.EXE\nCommandLine: \\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1\nCurrentDirectory: C:\\Windows\nUser: NT AUTHORITY\\SYSTEM\nLogonGuid: {4ae70915-a63e-6b1b-e703-000000000000}\nLogonId: 0x3e7\nTerminalSessionId: 0\nIntegrityLevel: System\nHashes: SHA1=230A16DD09B1ABD8A96A6552F51F7030924E00D7,MD5=7850554B5C650163FC168AA08F18E343,SHA256=B02EE54FB2EC69673386D41119EE8ED083A6EAB3BFCA6AA2155D20CE68EF8963,IMPHASH=0F64302D3280DE299F4C51A78746F606\nParentProcessGuid: {4ae70915-a64e-6b1b-9e00-000000000600}\nParentProcessId: 5628\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'   #  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \nParentUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 11,
+  "time_created": "2026-12-11T07:29:18.5324636Z",
+  "record_id": 48275,
+  "message": "RuleName: -\nUtcTime: 2026-12-11 07:29:18.527\nProcessGuid: {4ae70915-a64e-6b1b-9e00-000000000600}\nProcessId: 5628\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nTargetFilename: C:\\Users\\Public\\clickfix-marker-F.txt\nCreationUtcTime: 2026-12-11 07:29:18.527\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 13,
+  "time_created": "2026-12-11T07:29:25.4471064Z",
+  "record_id": 53135,
+  "message": "RuleName: -\nEventType: SetValue\nUtcTime: 2026-12-11 07:29:25.443\nProcessGuid: {4ae70915-a64e-6b1b-9d00-000000000600}\nProcessId: 5996\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nTargetObject: HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\\g\nDetails: powershell -NoProfile -Command \"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\"\\1\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 13,
+  "time_created": "2026-12-11T07:29:25.4484755Z",
+  "record_id": 53136,
+  "message": "RuleName: -\nEventType: SetValue\nUtcTime: 2026-12-11 07:29:25.443\nProcessGuid: {4ae70915-a64e-6b1b-9d00-000000000600}\nProcessId: 5996\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nTargetObject: HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\\MRUList\nDetails: g\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 1,
+  "time_created": "2026-12-11T07:29:25.4545875Z",
+  "record_id": 53137,
+  "message": "RuleName: -\nUtcTime: 2026-12-11 07:29:25.453\nProcessGuid: {4ae70915-a655-6b1b-a400-000000000600}\nProcessId: 5432\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nFileVersion: 10.0.19041.3996 (WinBuild.160101.0800)\nDescription: Windows PowerShell\nProduct: MicrosoftR WindowsR Operating System\nCompany: Microsoft Corporation\nOriginalFileName: PowerShell.EXE\nCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter' \nCurrentDirectory: C:\\Windows\\system32\\\nUser: NT AUTHORITY\\SYSTEM\nLogonGuid: {4ae70915-a63e-6b1b-e703-000000000000}\nLogonId: 0x3e7\nTerminalSessionId: 0\nIntegrityLevel: System\nHashes: SHA1=801262E122DB6A2E758962896F260B55BBD0136A,MD5=2E5A8590CF6848968FC23DE3FA1E25F1,SHA256=9785001B0DCF755EDDB8AF294A373C0B87B2498660F724E76C4D53F9C217C7A3,IMPHASH=3D08F4848535206D772DE145804FF4B6\nParentProcessGuid: {4ae70915-a64e-6b1b-9d00-000000000600}\nParentProcessId: 5996\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\nParentUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 1,
+  "time_created": "2026-12-11T07:29:25.4566264Z",
+  "record_id": 53138,
+  "message": "RuleName: -\nUtcTime: 2026-12-11 07:29:25.456\nProcessGuid: {4ae70915-a655-6b1b-a500-000000000600}\nProcessId: 5892\nImage: C:\\Windows\\System32\\conhost.exe\nFileVersion: 10.0.19041.5198 (WinBuild.160101.0800)\nDescription: Console Window Host\nProduct: MicrosoftR WindowsR Operating System\nCompany: Microsoft Corporation\nOriginalFileName: CONHOST.EXE\nCommandLine: \\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1\nCurrentDirectory: C:\\Windows\nUser: NT AUTHORITY\\SYSTEM\nLogonGuid: {4ae70915-a63e-6b1b-e703-000000000000}\nLogonId: 0x3e7\nTerminalSessionId: 0\nIntegrityLevel: System\nHashes: SHA1=230A16DD09B1ABD8A96A6552F51F7030924E00D7,MD5=7850554B5C650163FC168AA08F18E343,SHA256=B02EE54FB2EC69673386D41119EE8ED083A6EAB3BFCA6AA2155D20CE68EF8963,IMPHASH=0F64302D3280DE299F4C51A78746F606\nParentProcessGuid: {4ae70915-a655-6b1b-a400-000000000600}\nParentProcessId: 5432\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter' \nParentUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "event_id": 11,
+  "time_created": "2026-12-11T07:29:25.6191058Z",
+  "record_id": 53318,
+  "message": "RuleName: -\nUtcTime: 2026-12-11 07:29:25.616\nProcessGuid: {4ae70915-a655-6b1b-a400-000000000600}\nProcessId: 5432\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nTargetFilename: C:\\Users\\Public\\clickfix-marker-G.txt\nCreationUtcTime: 2026-12-11 07:29:25.616\nUser: NT AUTHORITY\\SYSTEM"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:15.8662736Z",
+  "event_id": 4104,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "詳細",
+  "record_id": 767,
+  "message": "Scriptblock テキストを作成しています (1 個中 1 個目):\r\n\"clean F=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-F.txt)+\" G=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-G.txt)\r\n\r\nScriptBlock ID: 95f6066a-ed9e-4721-9fbe-83bc29c20adf\r\nパス: "
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:16.0277233Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 768,
+  "message": "CommandInvocation(Test-Path): \"Test-Path\"\r\nパラメーター バインド(Test-Path): 名前=\"Path\"; 値=\"C:\\Users\\Public\\clickfix-marker-F.txt\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 737dc2b7-f95d-4960-b022-18f1a98dcf89\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command \"clean F=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-F.txt)+\" G=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-G.txt)\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = 678bcf63-ad93-4aac-b560-438d163cff73\r\n        パイプライン ID = 1\r\n        コマンド名 = Test-Path\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = \r\n        コマンド パス = \r\n        シーケンス番号 = 22\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:16.0327554Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 769,
+  "message": "CommandInvocation(Test-Path): \"Test-Path\"\r\nパラメーター バインド(Test-Path): 名前=\"Path\"; 値=\"C:\\Users\\Public\\clickfix-marker-G.txt\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 737dc2b7-f95d-4960-b022-18f1a98dcf89\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command \"clean F=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-F.txt)+\" G=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-G.txt)\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = 678bcf63-ad93-4aac-b560-438d163cff73\r\n        パイプライン ID = 1\r\n        コマンド名 = Test-Path\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = \r\n        コマンド パス = \r\n        シーケンス番号 = 26\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:16.0382842Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 770,
+  "message": "CommandInvocation(Out-Default): \"Out-Default\"\r\nパラメーター バインド(Out-Default): 名前=\"InputObject\"; 値=\"clean F=False G=False\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 737dc2b7-f95d-4960-b022-18f1a98dcf89\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command \"clean F=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-F.txt)+\" G=\"+(Test-Path C:\\Users\\Public\\clickfix-marker-G.txt)\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = 678bcf63-ad93-4aac-b560-438d163cff73\r\n        パイプライン ID = 1\r\n        コマンド名 = \r\n        コマンドの種類 = Script\r\n        スクリプト名 = \r\n        コマンド パス = \r\n        シーケンス番号 = 34\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:18.2556343Z",
+  "event_id": 4104,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "詳細",
+  "record_id": 781,
+  "message": "Scriptblock テキストを作成しています (1 個中 1 個目):\r\n# Victim-side ClickFix forms F (whitespace/# lure padding, T1027.010) + G (bare interpreter, no download)\n$ErrorActionPreference='Continue'\n$k = \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\"\nNew-Item -Path $k -Force | Out-Null\nfunction Set-RunMRU($name,$cmd){ Set-ItemProperty -Path $k -Name $name -Value ($cmd + \"\\1\"); Set-ItemProperty -Path $k -Name \"MRUList\" -Value $name }\n\"RUN-START \" + [DateTime]::UtcNow.ToString('o')\n\n# Form F - whitespace/# lure padding: the real command, then spaces + '#' decoy that hides it in the Run box\n$pad = (' ' * 120)\n$fReal = \"powershell -NoProfile -Command \"\"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'\"\"\"\n$fVal  = $fReal + $pad + \"# verify you are human - do not close this window - captcha token 7f3a\"\nSet-RunMRU 'f' $fVal\nStart-Process -FilePath \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ArgumentList ('-NoProfile','-Command',\"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'   # \" + ('x'*40))\nStart-Sleep -Seconds 7\n\n# Form G - bare interpreter paste, NO download construct (exercises the hunt tier)\n$gVal = \"powershell -NoProfile -Command \"\"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\"\"\"\nSet-RunMRU 'g' $gVal\nStart-Process -FilePath \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ArgumentList ('-NoProfile','-Command',\"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\")\nStart-Sleep -Seconds 6\n\n\"RUN-END \" + [DateTime]::UtcNow.ToString('o')\n\"markers F=\" + (Test-Path 'C:\\Users\\Public\\clickfix-marker-F.txt') + \" G=\" + (Test-Path 'C:\\Users\\Public\\clickfix-marker-G.txt')\n\"RunMRU f: \" + ((Get-ItemProperty $k -Name f).f)\n\"RunMRU g: \" + ((Get-ItemProperty $k -Name g).g)\n\r\n\r\nScriptBlock ID: ef8820bb-2d4d-48aa-a0b0-f0a972d6ccb2\r\nパス: C:\\lab\\victim-run-FG.ps1"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:18.3129665Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 784,
+  "message": "CommandInvocation(Set-ItemProperty): \"Set-ItemProperty\"\r\nパラメーター バインド(Set-ItemProperty): 名前=\"Path\"; 値=\"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\"\r\nパラメーター バインド(Set-ItemProperty): 名前=\"Name\"; 値=\"f\"\r\nパラメーター バインド(Set-ItemProperty): 名前=\"Value\"; 値=\"powershell -NoProfile -Command \"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'\"                                                                                                                        # verify you are human - do not close this window - captcha token 7f3a\\1\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 84cb2e1f-ffe0-4ec8-af29-67b5fa1ccb2d\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = b22df327-17ce-4c42-8e02-7be679afc3c1\r\n        パイプライン ID = 1\r\n        コマンド名 = Set-ItemProperty\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = C:\\lab\\victim-run-FG.ps1\r\n        コマンド パス = \r\n        シーケンス番号 = 31\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Security",
+  "time_created": "2026-12-11T07:29:18.3452791Z",
+  "event_id": 4688,
+  "provider": "Microsoft-Windows-Security-Auditing",
+  "level": "情報",
+  "record_id": 29511,
+  "message": "新しいプロセスが作成されました。\r\n\r\n作成元サブジェクト:\r\n\tセキュリティ ID:\t\tS-1-5-18\r\n\tアカウント名:\t\tWIN10INV$\r\n\tアカウント ドメイン:\t\tWORKGROUP\r\n\tログオン ID:\t\t0x3E7\r\n\r\nターゲット サブジェクト:\r\n\tセキュリティ ID:\t\tS-1-0-0\r\n\tアカウント名:\t\t-\r\n\tアカウント ドメイン:\t\t-\r\n\tログオン ID:\t\t0x0\r\n\r\nプロセス情報:\r\n\t新しいプロセス ID:\t\t0x15fc\r\n\t新しいプロセス名:\tC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\n\tトークン昇格の種類:\t%%1936\r\n\t必須ラベル:\t\tS-1-16-16384\r\n\t作成元プロセス ID:\t0x176c\r\n\t作成元プロセス名:\tC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\n\tプロセスのコマンド ライン:\t\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'   #  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \r\n\r\nトークン昇格の種類は、ユーザー アカウント制御ポリシーに従って新しいプロセスに割り当てられたトークンの種類を示します。\r\n\r\n種類 1 は、特権が削除されていない、またはグループが無効にされていない、フル トークンです。フル トークンは、ユーザー アカウント制御が無効の場合、またはユーザーが組み込みの管理者アカウントまたはサービス アカウントである場合にのみ使用されます。\r\n\r\n種類 2 は、特権が削除されていない、またはグループが無効にされていない、昇格されたトークンです。昇格されたトークンは、ユーザー アカウント制御が有効であり、ユーザーが管理者として実行してプログラムを起動することを選択する場合に使用されます。昇格されたトークンは、アプリケーションが常に管理者特権を要求するか、または常に最高の特権を要求するように構成され、ユーザーが管理者グループのメンバーである場合にも使用されます。\r\n\r\n種類 3 は、管理者特権が削除され、管理グループが無効にされた、制限されたトークンです。制限されたトークンは、ユーザー アカウント制御が有効で、アプリケーションが管理者特権を要求せず、ユーザーが管理者として実行してプログラムを起動しない場合に使用されます。"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:18.3540070Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 786,
+  "message": "CommandInvocation(Start-Process): \"Start-Process\"\r\nパラメーター バインド(Start-Process): 名前=\"FilePath\"; 値=\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\"\r\nパラメーター バインド(Start-Process): 名前=\"ArgumentList\"; 値=\"-NoProfile, -Command, Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'   # , xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 84cb2e1f-ffe0-4ec8-af29-67b5fa1ccb2d\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = b22df327-17ce-4c42-8e02-7be679afc3c1\r\n        パイプライン ID = 1\r\n        コマンド名 = Start-Process\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = C:\\lab\\victim-run-FG.ps1\r\n        コマンド パス = \r\n        シーケンス番号 = 40\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:18.4937504Z",
+  "event_id": 4104,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "詳細",
+  "record_id": 790,
+  "message": "Scriptblock テキストを作成しています (1 個中 1 個目):\r\nSet-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding' # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n\r\nScriptBlock ID: 45b401b5-0d0d-4309-9820-fae0594298a8\r\nパス: "
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:18.5335607Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 791,
+  "message": "CommandInvocation(Set-Content): \"Set-Content\"\r\nパラメーター バインド(Set-Content): 名前=\"Path\"; 値=\"C:\\Users\\Public\\clickfix-marker-F.txt\"\r\nパラメーター バインド(Set-Content): 名前=\"Value\"; 値=\"formF whitespace-hash padding\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 0f81e0f3-af72-441c-b648-2e4b24fd3640\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding' # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = 92a735d1-a1a4-4fb6-8fa7-40fc23ece4ee\r\n        パイプライン ID = 1\r\n        コマンド名 = Set-Content\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = \r\n        コマンド パス = \r\n        シーケンス番号 = 22\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:18.5337527Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 792,
+  "message": "CommandInvocation(Out-Default): \"Out-Default\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 0f81e0f3-af72-441c-b648-2e4b24fd3640\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding' # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = 92a735d1-a1a4-4fb6-8fa7-40fc23ece4ee\r\n        パイプライン ID = 1\r\n        コマンド名 = \r\n        コマンドの種類 = Script\r\n        スクリプト名 = \r\n        コマンド パス = \r\n        シーケンス番号 = 26\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:25.4469716Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 795,
+  "message": "CommandInvocation(Set-ItemProperty): \"Set-ItemProperty\"\r\nパラメーター バインド(Set-ItemProperty): 名前=\"Path\"; 値=\"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU\"\r\nパラメーター バインド(Set-ItemProperty): 名前=\"Name\"; 値=\"g\"\r\nパラメーター バインド(Set-ItemProperty): 名前=\"Value\"; 値=\"powershell -NoProfile -Command \"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\"\\1\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 84cb2e1f-ffe0-4ec8-af29-67b5fa1ccb2d\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = b22df327-17ce-4c42-8e02-7be679afc3c1\r\n        パイプライン ID = 1\r\n        コマンド名 = Set-ItemProperty\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = C:\\lab\\victim-run-FG.ps1\r\n        コマンド パス = \r\n        シーケンス番号 = 51\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Security",
+  "time_created": "2026-12-11T07:29:25.4539836Z",
+  "event_id": 4688,
+  "provider": "Microsoft-Windows-Security-Auditing",
+  "level": "情報",
+  "record_id": 29518,
+  "message": "新しいプロセスが作成されました。\r\n\r\n作成元サブジェクト:\r\n\tセキュリティ ID:\t\tS-1-5-18\r\n\tアカウント名:\t\tWIN10INV$\r\n\tアカウント ドメイン:\t\tWORKGROUP\r\n\tログオン ID:\t\t0x3E7\r\n\r\nターゲット サブジェクト:\r\n\tセキュリティ ID:\t\tS-1-0-0\r\n\tアカウント名:\t\t-\r\n\tアカウント ドメイン:\t\t-\r\n\tログオン ID:\t\t0x0\r\n\r\nプロセス情報:\r\n\t新しいプロセス ID:\t\t0x1538\r\n\t新しいプロセス名:\tC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\n\tトークン昇格の種類:\t%%1936\r\n\t必須ラベル:\t\tS-1-16-16384\r\n\t作成元プロセス ID:\t0x176c\r\n\t作成元プロセス名:\tC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\n\tプロセスのコマンド ライン:\t\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter' \r\n\r\nトークン昇格の種類は、ユーザー アカウント制御ポリシーに従って新しいプロセスに割り当てられたトークンの種類を示します。\r\n\r\n種類 1 は、特権が削除されていない、またはグループが無効にされていない、フル トークンです。フル トークンは、ユーザー アカウント制御が無効の場合、またはユーザーが組み込みの管理者アカウントまたはサービス アカウントである場合にのみ使用されます。\r\n\r\n種類 2 は、特権が削除されていない、またはグループが無効にされていない、昇格されたトークンです。昇格されたトークンは、ユーザー アカウント制御が有効であり、ユーザーが管理者として実行してプログラムを起動することを選択する場合に使用されます。昇格されたトークンは、アプリケーションが常に管理者特権を要求するか、または常に最高の特権を要求するように構成され、ユーザーが管理者グループのメンバーである場合にも使用されます。\r\n\r\n種類 3 は、管理者特権が削除され、管理グループが無効にされた、制限されたトークンです。制限されたトークンは、ユーザー アカウント制御が有効で、アプリケーションが管理者特権を要求せず、ユーザーが管理者として実行してプログラムを起動しない場合に使用されます。"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:25.4549570Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 797,
+  "message": "CommandInvocation(Start-Process): \"Start-Process\"\r\nパラメーター バインド(Start-Process): 名前=\"FilePath\"; 値=\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\"\r\nパラメーター バインド(Start-Process): 名前=\"ArgumentList\"; 値=\"-NoProfile, -Command, Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 84cb2e1f-ffe0-4ec8-af29-67b5fa1ccb2d\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = b22df327-17ce-4c42-8e02-7be679afc3c1\r\n        パイプライン ID = 1\r\n        コマンド名 = Start-Process\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = C:\\lab\\victim-run-FG.ps1\r\n        コマンド パス = \r\n        シーケンス番号 = 60\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:25.5879872Z",
+  "event_id": 4104,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "詳細",
+  "record_id": 801,
+  "message": "Scriptblock テキストを作成しています (1 個中 1 個目):\r\nSet-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\r\n\r\nScriptBlock ID: a97e3029-1c4f-4b25-a26a-95b052862a8f\r\nパス: "
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:25.6198037Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 802,
+  "message": "CommandInvocation(Set-Content): \"Set-Content\"\r\nパラメーター バインド(Set-Content): 名前=\"Path\"; 値=\"C:\\Users\\Public\\clickfix-marker-G.txt\"\r\nパラメーター バインド(Set-Content): 名前=\"Value\"; 値=\"formG bare-interpreter\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = bdca2736-ed11-44c2-9e25-56bc53fc5ad9\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = 72d06efe-267a-4860-867d-1ac04144c841\r\n        パイプライン ID = 1\r\n        コマンド名 = Set-Content\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = \r\n        コマンド パス = \r\n        シーケンス番号 = 22\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:25.6199784Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 803,
+  "message": "CommandInvocation(Out-Default): \"Out-Default\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = bdca2736-ed11-44c2-9e25-56bc53fc5ad9\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -Command Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = 72d06efe-267a-4860-867d-1ac04144c841\r\n        パイプライン ID = 1\r\n        コマンド名 = \r\n        コマンドの種類 = Script\r\n        スクリプト名 = \r\n        コマンド パス = \r\n        シーケンス番号 = 26\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:31.4543786Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 806,
+  "message": "CommandInvocation(Test-Path): \"Test-Path\"\r\nパラメーター バインド(Test-Path): 名前=\"Path\"; 値=\"C:\\Users\\Public\\clickfix-marker-F.txt\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 84cb2e1f-ffe0-4ec8-af29-67b5fa1ccb2d\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = b22df327-17ce-4c42-8e02-7be679afc3c1\r\n        パイプライン ID = 1\r\n        コマンド名 = Test-Path\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = C:\\lab\\victim-run-FG.ps1\r\n        コマンド パス = \r\n        シーケンス番号 = 68\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:31.4573700Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 807,
+  "message": "CommandInvocation(Test-Path): \"Test-Path\"\r\nパラメーター バインド(Test-Path): 名前=\"Path\"; 値=\"C:\\Users\\Public\\clickfix-marker-G.txt\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 84cb2e1f-ffe0-4ec8-af29-67b5fa1ccb2d\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = b22df327-17ce-4c42-8e02-7be679afc3c1\r\n        パイプライン ID = 1\r\n        コマンド名 = Test-Path\r\n        コマンドの種類 = Cmdlet\r\n        スクリプト名 = C:\\lab\\victim-run-FG.ps1\r\n        コマンド パス = \r\n        シーケンス番号 = 72\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
+ },
+ {
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "time_created": "2026-12-11T07:29:31.4686240Z",
+  "event_id": 4103,
+  "provider": "Microsoft-Windows-PowerShell",
+  "level": "情報",
+  "record_id": 810,
+  "message": "CommandInvocation(victim-run-FG.ps1): \"victim-run-FG.ps1\"\r\nCommandInvocation(Out-Default): \"Out-Default\"\r\nパラメーター バインド(Out-Default): 名前=\"InputObject\"; 値=\"RUN-START 2026-12-11T07:29:18.2771200Z\"\r\nパラメーター バインド(Out-Default): 名前=\"InputObject\"; 値=\"RUN-END 2026-12-11T07:29:31.4517967Z\"\r\nパラメーター バインド(Out-Default): 名前=\"InputObject\"; 値=\"markers F=True G=True\"\r\nパラメーター バインド(Out-Default): 名前=\"InputObject\"; 値=\"RunMRU f: powershell -NoProfile -Command \"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-F.txt' -Value 'formF whitespace-hash padding'\"                                                                                                                        # verify you are human - do not close this window - captcha token 7f3a\\1\"\r\nパラメーター バインド(Out-Default): 名前=\"InputObject\"; 値=\"RunMRU g: powershell -NoProfile -Command \"Set-Content -Path 'C:\\Users\\Public\\clickfix-marker-G.txt' -Value 'formG bare-interpreter'\"\\1\"\r\n\r\n\r\nコンテキスト:\r\n        重要度 = Informational\r\n        ホスト名 = ConsoleHost\r\n        ホストのバージョン = 5.1.19041.6456\r\n        ホスト ID = 84cb2e1f-ffe0-4ec8-af29-67b5fa1ccb2d\r\n        ホスト アプリケーション = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\victim-run-FG.ps1\r\n        エンジンのバージョン = 5.1.19041.6456\r\n        実行空間 ID = b22df327-17ce-4c42-8e02-7be679afc3c1\r\n        パイプライン ID = 1\r\n        コマンド名 = victim-run-FG.ps1\r\n        コマンドの種類 = ExternalScript\r\n        スクリプト名 = \r\n        コマンド パス = C:\\lab\\victim-run-FG.ps1\r\n        シーケンス番号 = 86\r\n        ユーザー = WORKGROUP\\SYSTEM\r\n        接続されたユーザー = \r\n        シェル ID = Microsoft.PowerShell\r\n\r\n\r\nユーザー データ:\r\n\r\n"
  }
 ]
