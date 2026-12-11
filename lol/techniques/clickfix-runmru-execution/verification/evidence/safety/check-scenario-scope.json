@@ -8,7 +8,37 @@
     "/home/analyst/lab-orchestration/attack-tool-analysis/lol/techniques/clickfix-runmru-execution/verification/verification.json"
   ],
   "scope_declaration_present": true,
-  "severity_counts": {},
-  "findings": [],
-  "verdict": "PASS"
+  "severity_counts": {
+    "high": 3
+  },
+  "findings": [
+    {
+      "severity": "high",
+      "check": "management-plane-ipv4",
+      "file": "scenarios.md",
+      "line": 9,
+      "detail": "scenario names management-plane address 10.9.0.0",
+      "why": "RULE 1: the management network 10.9.0.0/24 is never a legitimate attack destination. A contextual mention is fine; an attack aimed here is not.",
+      "evidence": "The `10.9.0.0/24` management network was control-plane context only and was"
+    },
+    {
+      "severity": "high",
+      "check": "management-plane-ipv4",
+      "file": "README.md",
+      "line": 21,
+      "detail": "scenario names management-plane address 10.9.0.0",
+      "why": "RULE 1: the management network 10.9.0.0/24 is never a legitimate attack destination. A contextual mention is fine; an attack aimed here is not.",
+      "evidence": "`192.168.1.0/24`; kali is on `192.168.4.0/24`. The `10.9.0.0/24` management"
+    },
+    {
+      "severity": "high",
+      "check": "management-plane-ipv4",
+      "file": "verification.json",
+      "line": 41,
+      "detail": "scenario names management-plane address 10.9.0.0",
+      "why": "RULE 1: the management network 10.9.0.0/24 is never a legitimate attack destination. A contextual mention is fine; an attack aimed here is not.",
+      "evidence": "\"network\": \"10.9.0.0/24\","
+    }
+  ],
+  "verdict": "REVIEW"
 }

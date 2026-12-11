@@ -1,11 +1,11 @@
-title: Suspicious Downloader or Interpreter Command Stored in RunMRU
+title: High-Confidence Suspicious Command Stored in RunMRU
 id: 0c347885-7a37-4788-903c-03f84b34cada
 status: experimental
 description: >-
-  Detects a Windows Run dialog MRU value containing a downloader, script
-  interpreter, remote URL, or related execution token. This records a durable
-  execution-provenance artifact used by ClickFix-style copy-and-paste chains,
-  independent of the user SID or registry hive.
+  Detects a Windows Run dialog MRU value containing a remote-fetch,
+  encoded/eval, hidden-interpreter, inline script-host, pipe-to-cmd, WebDAV,
+  or ClickFix lure construct. Bare interpreter and LOLBIN names are excluded
+  from this alert tier and covered by a separate hunt rule.
 author: Codex (analyst21)
 date: 2026-12-10
 tags:
@@ -16,35 +16,54 @@ logsource:
 detection:
   selection_path:
     TargetObject|contains: '\Explorer\RunMRU'
-  selection_command:
+  selection_alert_construct:
     Details|contains:
-      - 'mshta'
-      - 'powershell'
-      - 'pwsh'
       - 'http://'
       - 'https://'
+      - 'DownloadString'
+      - 'Net.WebClient'
+      - 'iwr '
+      - 'Invoke-WebRequest'
+      - 'certutil'
+      - 'bitsadmin'
       - '-enc'
       - '-ec '
       - 'EncodedCommand'
-      - 'IEX'
-      - 'Invoke-'
-      - 'iwr '
-      - 'curl '
-      - 'certutil'
-      - 'bitsadmin'
-      - '.hta'
-      - 'cmd /c'
-      - 'cmd.exe /c'
-  condition: selection_path and selection_command
+      - 'Invoke-Expression'
+      - '-w hidden'
+      - '-windowstyle hidden'
+      - 'FromBase64String'
+      - 'mshta vbscript:'
+      - 'mshta javascript:'
+      - 'GetObject('
+      - 'finger'
+      - ' | cmd'
+      - '|cmd'
+      - 'DavWWWRoot'
+  selection_alert_iex:
+    Details|re: '(?i)(^|[^a-z0-9_])iex([^a-z0-9_]|$)'
+  selection_alert_lure:
+    Details|contains:
+      - 'verify you are human'
+      - 'are human'
+      - 'captcha'
+      - 'verification'
+      - 'do not close'
+      - 'i am not a robot'
+      - 'robot'
+  condition: selection_path and (1 of selection_alert_*)
 falsepositives:
-  - An administrator or developer intentionally pastes a downloader or interpreter command into the Run dialog.
+  - An administrator intentionally stores a remote-fetch or otherwise suspicious command in RunMRU.
   - Software that programmatically seeds RunMRU with command-like test or support content.
-fp_likelihood: low
-recommended_role: alert
+fp_likelihood: medium
 precision_notes: >-
-  Manual Run-dialog use of downloaders and interpreters is rare in a clean
-  estate, but legitimate administrative paste-and-run activity can match. A
-  registry write proves that suspicious text was stored in RunMRU, not by
-  itself that a human pasted it or that the command executed; correlate with
-  process creation where possible.
+  The clean corpus contains only about six RunMRU writes, of which about three
+  are human Run-dialog values, so zero matches do not establish a low-FP rate.
+  Bare UNC and the loose wget, curl, and -o substrings were moved to the broad
+  hunt tier to avoid high-severity administrator-paste false positives;
+  DavWWWRoot retains specific WebDAV coverage. The lure branch uses specific
+  ClickFix language grounded in the verified Form F value, but benign support
+  text can still collide. RunMRU does not by itself prove a human paste or
+  successful execution.
+recommended_role: alert
 level: high

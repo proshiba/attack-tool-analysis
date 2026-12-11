@@ -2,33 +2,43 @@ title: Split Environment Variable Assembly with Encoded PowerShell
 id: 18a385c3-517c-48ba-aa8d-450b5b00b607
 status: experimental
 description: >-
-  Detects a command line that sets an environment-variable fragment, expands
-  fragments through CALL, and supplies PowerShell's EncodedCommand option. The
-  verified ClickFix HTA used this pattern to assemble the PowerShell command
-  without placing the complete interpreter name in the parent command line.
+  Detects a command line that sets environment-variable fragments, expands
+  them through CALL, and supplies PowerShell's EncodedCommand option. The
+  verified ClickFix HTA used this pattern to assemble the interpreter name at
+  runtime without placing that name in the parent command line.
 author: Codex (analyst21)
 date: 2026-12-10
 tags:
   - attack.t1059.001
+  - attack.t1027.010
 logsource:
   category: process_creation
   product: windows
 detection:
   selection_obfuscation:
     CommandLine|contains|all:
-      - 'set x='
+      - 'set '
       - 'call %'
       - 'EncodedCommand'
   condition: selection_obfuscation
 falsepositives:
   - Red-team, detection-validation, or malware-analysis scripts reproducing this obfuscation pattern.
   - Uncommon administrative batch wrappers that build a command from environment variables and pass an encoded PowerShell payload.
-fp_likelihood: medium
-recommended_role: hunt
+fp_likelihood: low
 precision_notes: >-
-  The conjunction is behaviorally specific but uses a literal variable name
-  and can occur in authorized testing. The rule intentionally does not require
-  an mshta parent so it can find the same obfuscation outside this one chain;
-  prioritize matches whose parent is mshta.exe and whose child lineage reaches
-  PowerShell.
+  Matches runtime-assembled interpreter names: the interpreter name is absent
+  from the command line, built from environment-variable fragments, and used
+  with -EncodedCommand. The set/call-percent/EncodedCommand conjunction can
+  still occur in authorized testing or unusual administrative batch wrappers;
+  prioritize matches whose child lineage reaches PowerShell.
+recommended_role: hunt
 level: medium
+upstream:
+  source: SigmaHQ/sigma
+  rule: proc_creation_win_powershell_encode.yml
+  relationship: complementary
+  note: >-
+    The upstream rule fires on the child powershell.exe command line carrying
+    -EncodedCommand, but not on the cmd.exe command line where the interpreter
+    name is assembled from environment-variable fragments. This rule covers
+    that otherwise-uncovered defense-evasion layer.

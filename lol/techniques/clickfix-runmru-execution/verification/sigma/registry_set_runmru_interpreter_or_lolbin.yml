@@ -1,0 +1,78 @@
+title: Interpreter, LOLBIN, or Loose Download Indicator Stored in RunMRU
+id: 2b35acac-e2a9-46b2-8680-06f1281a7f2b
+status: experimental
+description: >-
+  Detects a Windows Run dialog MRU value containing an interpreter or LOLBIN
+  name, or a loose download/UNC indicator, without the higher-confidence
+  constructs used by the companion alert rule. This broad signal is intended
+  for hunting and correlation.
+author: Codex (analyst21)
+date: 2026-12-10
+tags:
+  - attack.t1204.002
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_path:
+    TargetObject|contains: '\Explorer\RunMRU'
+  selection_hunt_interpreter_or_lolbin:
+    Details|contains:
+      - 'powershell'
+      - 'pwsh'
+      - 'mshta'
+      - 'cmd'
+      - 'wscript'
+      - 'cscript'
+      - 'rundll32'
+      - 'regsvr32'
+      - 'schtasks'
+      - 'msiexec'
+      - '%comspec%'
+  selection_hunt_loose_construct:
+    Details|contains:
+      - 'wget'
+      - 'curl'
+      - ' -o '
+      - '\\\\'
+  filter_alert_construct:
+    Details|contains:
+      - 'http://'
+      - 'https://'
+      - 'DownloadString'
+      - 'Net.WebClient'
+      - 'iwr '
+      - 'Invoke-WebRequest'
+      - 'certutil'
+      - 'bitsadmin'
+      - '-enc'
+      - '-ec '
+      - 'EncodedCommand'
+      - 'Invoke-Expression'
+      - '-w hidden'
+      - '-windowstyle hidden'
+      - 'FromBase64String'
+      - 'mshta vbscript:'
+      - 'mshta javascript:'
+      - 'GetObject('
+      - 'finger'
+      - ' | cmd'
+      - '|cmd'
+      - 'DavWWWRoot'
+  filter_alert_iex:
+    Details|re: '(?i)(^|[^a-z0-9_])iex([^a-z0-9_]|$)'
+  condition: selection_path and (1 of selection_hunt_*) and not filter_alert_construct and not filter_alert_iex
+falsepositives:
+  - Routine administrator use of the Run dialog for a listed utility, UNC share, or download command.
+  - Software that programmatically seeds RunMRU with command-like test or support content.
+fp_likelihood: high
+precision_notes: >-
+  This is a lead requiring correlation: it matches the SharpRDP-style bare
+  powershell.exe\1 value, loose UNC/download substrings, and routine
+  administrator paste alike. The clean corpus has only about three human
+  RunMRU samples, including cmd, so zero or low observed matches would be
+  poorly powered. Values containing the companion alert tier's strong command
+  constructs are excluded; lure-only alert values may overlap this hunt tier
+  when they also contain an interpreter, as verified for Form F.
+recommended_role: hunt
+level: low
