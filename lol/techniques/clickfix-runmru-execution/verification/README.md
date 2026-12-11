@@ -10,10 +10,12 @@ bare-interpreter paste. The original A-E window was
 
 The evidence contains 300 normalized Windows events from Sysmon, PowerShell
 Script Block and Module Logging, and Security 4688. The precise RunMRU alert
-tier matches Forms A-F through its existing constructs. Form G matches the
-broad hunt tier through its bare `powershell` token and does not match the
-alert tier because it has no alert construct. These two forms raise coverage
-from 5/10 to 7/10 = 0.70, now above the 0.60 floor.
+tier matches Forms A-F: records 42803, 43779, 44080, 44440, and 44471 match
+the strong command constructs, while Form F record 48010 matches the new lure
+branch. The broad hunt tier matches both Form F record 48010 and Form G record
+53135 through their bare `powershell` tokens. This overlap is intentional.
+These two forms raise coverage from 5/10 to 7/10 = 0.70, now above the 0.60
+floor.
 
 ## Safety and topology
 
@@ -34,18 +36,22 @@ PID and timestamp as the finger process, although Sysmon rendered its Image as
 svchost attribution; no packet, Zeek, or Suricata evidence is claimed.
 
 Forms F and G used local `Set-Content` only and produced no EID 3 network
-events, so they add nothing off-lab. The committed `check-lab-scope.py`
-evidence from the A-E run stands unchanged and remains the authoritative
-safety record.
+events, so they add nothing off-lab. `evidence/safety/check-lab-scope-fg.json`
+reports PASS with zero EID 3 or EID 22 events in the 07:29 follow-on window;
+`evidence/safety/manual-network-scope-fg.txt` records that the full `wevtutil`
+export also returned zero. The A-E scope record additionally notes that its
+stage2 `Resolve-DnsName clickfix-stage3.lab` call reached a public resolver
+through OS `svchost.exe`; that OS-mediated lookup is recorded, not judged.
+Future runs should use a lab resolver or drop that lookup step.
 
 ## Artifacts
 
 - `sigma/registry_set_clickfix_runmru_download.yml` — precise alert tier;
-  matches Forms A–F through its existing constructs. No rule change was made
-  for the padded Form F.
+  matches Forms A–F, with padded Form F matching the ClickFix lure branch.
+  Its provisional FP likelihood is medium.
 - `sigma/registry_set_runmru_interpreter_or_lolbin.yml` — broad hunt tier for
-  a bare interpreter or LOLBIN name without any alert-tier construct; Form G
-  is its first lab-exercised intended match after five iterations.
+  a bare interpreter/LOLBIN name or loose download/UNC indicator; Forms F and
+  G both match through `powershell`, overlapping the alert tier for Form F.
 - `sigma/proc_creation_mshta_spawns_shell.yml` — portable complementary hunt;
   matches Form A and retains the demonstrated Form-D no-child blind spot.
 - `sigma/proc_creation_runmru_split_var_encoded_powershell.yml` — generalized
@@ -60,12 +66,12 @@ safety record.
   the merged F-G follow-on.
 - `evidence/kali-callback.log` and `evidence/kali-finger.log` — lab-internal
   HTTP and finger service observations.
-- `evidence/payloads/` and `evidence/SHA256SUMS.txt` — declared benign payload
-  references and their safety hash manifest. The payload directory is not in
-  this supplied working copy, so the hashes were not recomputed here.
-- The post-run `check-lab-scope.py` manifest — safety attribution for the
-  declared attack tools and the unrelated svchost DNS traffic; the manifest
-  itself is not in this supplied working copy.
+- `evidence/payloads/` — committed benign `verify.hta`, `server.py`, and
+  `stage1-decoded.ps1` payloads plus `SHA256SUMS.txt`; the listed SHA-256
+  values were verified against the committed payloads.
+- `evidence/safety/check-lab-scope-fg.json` and
+  `evidence/safety/manual-network-scope-fg.txt` — PASS evidence that Forms F/G
+  were local-only and produced zero EID 3/EID 22 events in their run window.
 
 ## Coverage interpretation
 
@@ -81,20 +87,26 @@ Form F (RunMRU record 48010, process 48022, file 48275) is the lab's first
 positive with 120 spaces followed by a `#` decoy. It supplies the positive
 sample previously missing from both clean and positive corpora for upstream
 padding rules `7a1b4c5e`, `3ae9974a`, and `d487ed4a` (the last hard-requires
-`#`). Their disposition is **upstream, adopt-and-measure**. This repository
-does not ship a dedicated padding rule yet; that remains a future enhancement.
+`#`). The local alert now covers it through a lure-keyword branch grounded in
+that value and upstream rule `f5fe36cf`'s lure vocabulary; the hunt tier also
+matches its `powershell` token. The upstream padding-rule disposition remains
+**adopt-and-measure**.
 
 Form G (RunMRU record 53135, process 53137, file 53318) is the intended
 bare-interpreter case. Its RunMRU value contains `powershell` but no
 `http`/IEX/encoding/mshta-vbscript/finger or other alert construct, so it
-plainly matches the HUNT tier and not the alert tier. This is the first lab
-evidence exercising that hunt tier on a value it was built for.
+plainly matches the HUNT tier and not the alert tier. Together, the Form F
+overlap and Form G hunt-only case exercise the tier's intended correlation
+behavior.
 
 The local RunMRU contribution is therefore a precision-measured ALERT tier for
 the no-URL RunMRU forms (inline mshta scriptlet, finger) that upstream's
-level-high ClickFix registry rules miss, plus a broad hunt tier for bare
-interpreter paste. The other distinct contribution is the split-variable rule
-for the cmd.exe layer where the interpreter name is assembled at runtime.
+level-high ClickFix registry rules miss, plus a specific lure branch. Bare UNC,
+`wget`, `curl`, and ` -o ` substrings were removed from the high alert and
+moved to the broad hunt tier. The other distinct contribution is the
+split-variable rule for the cmd.exe layer where the interpreter name is
+assembled at runtime.
+
 SigmaHQ's encoded-PowerShell rule sees the child PowerShell command, while the
 local rule exposes that additional defense-evasion layer.
 

@@ -25,9 +25,14 @@ not from this normalized export. No packet, Zeek, Suricata, HTTP-header, or
 network User-Agent evidence is claimed.
 
 Forms F and G used only local `Set-Content` marker actions and produced no EID
-3 network events. They add nothing off-lab. The committed `check-lab-scope.py`
-evidence from the A-E run stands unchanged and remains the authoritative
-safety record.
+3 network events. They add nothing off-lab.
+`evidence/safety/check-lab-scope-fg.json` reports PASS with zero EID 3 or EID
+22 events in the 07:29 follow-on window, and
+`evidence/safety/manual-network-scope-fg.txt` records that a full `wevtutil`
+export returned zero. The A-E scope record notes that the stage2
+`Resolve-DnsName clickfix-stage3.lab` step reached a public resolver through
+OS `svchost.exe`; this is recorded, not judged. Use a lab resolver or remove
+that lookup in future runs.
 
 Seven of ten grounded, lab-runnable Windows forms are now verified: 7/10 =
 0.70, above the 0.60 coverage floor. The verification establishes execution
@@ -64,25 +69,27 @@ pasted a command or pressed Enter.
 
 The benign payload references are `evidence/payloads/verify.hta`,
 `evidence/payloads/server.py`, and `evidence/payloads/stage1-decoded.ps1`;
-`evidence/SHA256SUMS.txt` is their safety hash manifest. Those three payload
-files are absent from this supplied working copy, so their hashes were not
-recomputed here.
+`evidence/payloads/SHA256SUMS.txt` is their safety hash manifest. All four
+files are committed, and the manifest's SHA-256 values verify against the
+three payloads.
 
 ## Rule coverage and precision
 
 - `registry_set_clickfix_runmru_download.yml` is the precise alert tier and
-  matches Forms A-F through its existing constructs: A via `http://`, B via
-  `IEX`/`http://`, C via `curl`/`http://`, D via `mshta vbscript:`, E via bare
-  `finger`, and the new padded Form F. No Sigma change was made for this
-  follow-on. The rule also covers UNC `\\` and `DavWWWRoot` constructs,
-  although that scenario remains open.
+  matches Forms A-F: records 42803, 43779, 44080, 44440, and 44471 match the
+  strong command constructs (A via `http://`, B via `IEX`/`http://`, C via
+  `http://`, D via `mshta vbscript:`, and E via `finger`/pipe-to-cmd), while
+  Form F record 48010 matches the new lure-keyword branch. The alert retains
+  `DavWWWRoot` WebDAV coverage but no longer treats bare UNC, `wget`, `curl`,
+  or ` -o ` substrings as high-confidence constructs.
 - `registry_set_runmru_interpreter_or_lolbin.yml` is the broad hunt tier. It
   matches bare interpreter or LOLBIN values such as `powershell.exe\1`, `pwsh`,
   `cmd`, `wscript`, `cscript`, `rundll32`, `regsvr32`, `schtasks`, `msiexec`,
-  and `%comspec%`. Record 53135 is the first lab execution of the value this
-  rule was built for: Form G matches through the bare `powershell` token and
-  does not match the alert tier because it contains no alert construct. Forms
-  A-F remain excluded from the hunt tier because they match the alert tier.
+  and `%comspec%`, plus loose UNC/download indicators moved out of the alert
+  tier. Form F record 48010 and Form G record 53135 both match through their
+  bare `powershell` tokens. Form F intentionally overlaps the alert tier; Form
+  G does not match the alert tier because it contains no command or lure
+  construct from that rule.
 - `proc_creation_mshta_spawns_shell.yml` matches only Form A, record 42914.
   Form D is a measured blind spot because its inline scriptlet stays inside
   mshta and spawns no child. SigmaHQ already ships equivalent mshta child
@@ -99,10 +106,10 @@ recomputed here.
   transfer to a file.
 
 All five rules are experimental and keep `fp_likelihood`, `precision_notes`,
-`recommended_role`, and `level` together. The precise RunMRU rule is a low-FP,
-level-high alert, with the caveat that the clean corpus contains only about
-three human RunMRU values. The broad RunMRU rule is a high-FP, level-low hunt;
-the three supporting rules are level-medium hunts.
+`recommended_role`, and `level` together. The precise RunMRU rule has medium
+provisional FP likelihood and remains a level-high alert; the clean corpus
+contains only about three human RunMRU values. The broad RunMRU rule is a
+high-FP, level-low hunt; the three supporting rules are level-medium hunts.
 
 ## Upstream overlap and distinct contribution
 
@@ -126,9 +133,10 @@ enhancement, not part of this iteration.
 
 This verification's RunMRU contribution is a precision-measured ALERT tier for
 the no-URL RunMRU forms (inline mshta scriptlet, finger) that upstream's
-level-high ClickFix registry rules miss, plus a broad hunt tier for bare
-interpreter paste. The other distinct contribution is the runtime-assembly
-rule, which sees the split-variable cmd.exe layer.
+level-high ClickFix registry rules miss, plus a specific lure branch. The
+loose bare-UNC, `wget`, `curl`, and ` -o ` indicators were moved to the broad
+hunt tier. The other distinct contribution is the runtime-assembly rule,
+which sees the split-variable cmd.exe layer.
 
 SigmaHQ's `proc_creation_win_powershell_encode.yml` fires on the child
 PowerShell `-EncodedCommand`, not on the cmd.exe command where the obfuscation
@@ -149,8 +157,8 @@ lab-runnable Windows scenarios. They are not LAB-CAPABILITY exclusions:
   yields `explorer.exe` parentage and a user-SID RunMRU value.
 - **WebDAV/UNC mount from the Run dialog — OPEN.** No WebDAV service was stood
   up in these runs; this was a skipped step, not a missing lab
-  capability. The precise alert tier now includes UNC `\\` and `DavWWWRoot`,
-  but that coverage has not been lab-verified.
+  capability. The precise alert tier retains `DavWWWRoot`; bare UNC is now a
+  hunt-tier indicator. Neither path has been lab-verified.
 - **FileFix / address-bar paste — OPEN.** This GUI form produces no RunMRU
   artifact, so both RunMRU tiers are structurally blind. It needs the
   alternative `explorer.exe`-parent provenance signal. SigmaHQ ships FileFix

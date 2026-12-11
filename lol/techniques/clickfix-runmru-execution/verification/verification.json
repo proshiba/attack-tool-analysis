@@ -4,7 +4,7 @@
     "name": "ClickFix execution across remote HTA, PowerShell cradle, cmd downloader, inline mshta, finger downloader, whitespace/hash padding, and bare-interpreter forms",
     "kind": "technique-verification",
     "iteration": 3,
-    "summary": "Guest-agent triggers modeled seven Run-dialog paste forms across the original A-E run and a merged F-G follow-on. Each produced a RunMRU EID 13 value and form-specific endpoint evidence. Form F supplied the lab's first whitespace/hash-padding positive; Form G finally exercised the bare-interpreter hunt tier without matching the alert tier.",
+    "summary": "Guest-agent triggers modeled seven Run-dialog paste forms across the original A-E run and a merged F-G follow-on. Each produced a RunMRU EID 13 value and form-specific endpoint evidence. The alert tier matches Forms A-F, with Form F covered by its lure branch; the hunt tier matches Forms F and G through their bare powershell tokens, intentionally overlapping on Form F.",
     "coverage": {
       "verified": 7,
       "denominator": 10,
@@ -16,9 +16,9 @@
     }
   },
   "follow_on_findings": {
-    "padding_positive_sample": "Form F, RunMRU record 48010, is the lab's first positive with 120 spaces followed by a # lure decoy. The clean and prior positive corpora contained no hash-padding sample, so the upstream padding rules were previously ungradeable. The local alert tier matches Form F through its existing constructs; no dedicated local padding rule is shipped in this iteration.",
-    "hunt_tier_now_exercised": "Form G, RunMRU record 53135, matches registry_set_runmru_interpreter_or_lolbin.yml through the bare powershell token and does not match registry_set_clickfix_runmru_download.yml because it has no http, IEX, encoding, mshta-vbscript, finger, or other alert-tier construct. This is the first lab evidence exercising the hunt tier on a value it was built for.",
-    "network": "Forms F and G used local Set-Content only and produced no EID 3 events."
+    "padding_positive_sample": "Form F, RunMRU record 48010, is the lab's first positive with 120 spaces followed by a # lure decoy. The clean and prior positive corpora contained no hash-padding sample, so the upstream padding rules were previously ungradeable. The local alert tier now matches Form F through a lure-keyword branch grounded in this value and upstream f5fe36cf's lure list; no dedicated local padding rule is shipped.",
+    "hunt_tier_now_exercised": "Forms F and G, RunMRU records 48010 and 53135, match registry_set_runmru_interpreter_or_lolbin.yml through the bare powershell token. Form F intentionally overlaps the alert tier through its lure branch; Form G does not match the alert tier because it has no strong command or lure construct.",
+    "network": "Forms F and G used local Set-Content only. evidence/safety/check-lab-scope-fg.json reports PASS with zero EID 3/EID 22 in the 07:29 window, and evidence/safety/manual-network-scope-fg.txt records zero results from the full wevtutil export."
   },
   "environment": {
     "topology_ref": "NETWORK.md",
@@ -98,16 +98,24 @@
         "destination": "none observed; local Set-Content only"
       }
     ],
-    "follow_on_safety": "Forms F and G produced no EID 3 network events and add nothing off-lab. The committed check-lab-scope.py evidence from the A-E run stands unchanged and remains the authoritative safety record.",
+    "follow_on_safety": {
+      "result": "PASS",
+      "scope": "Forms F and G used local Set-Content only and produced no network telemetry in the 2026-12-11 07:29 UTC window.",
+      "automated_ref": "evidence/safety/check-lab-scope-fg.json",
+      "automated_result": "0 EID 3 and 0 EID 22 events",
+      "manual_ref": "evidence/safety/manual-network-scope-fg.txt",
+      "manual_result": "full wevtutil export returned 0"
+    },
     "off_lab_os_telemetry": {
       "image": "svchost.exe",
       "destination": "public DNS resolvers",
       "service": "DNS",
       "attribution": "post-run check-lab-scope.py manifest using EID 3",
       "nsm_available": false,
-      "manifest_in_supplied_working_copy": false,
+      "manifest_in_committed_tree": true,
       "present_in_clickfix_telemetry_json": false,
-      "provenance_note": "The off-lab attribution is reported from the separate safety manifest and is not re-derived from the supplied 300-event normalized export."
+      "provenance_note": "The A-E stage2 Resolve-DnsName clickfix-stage3.lab step reached a public resolver through OS svchost.exe. The separate check-lab-scope record reports this OS-mediated DNS lookup; it is recorded, not judged, and is not re-derived from the 300-event normalized export.",
+      "future_recommendation": "Use a lab resolver or remove the Resolve-DnsName step in future runs."
     }
   },
   "tool": {
@@ -222,7 +230,7 @@
         "network": "none observed; zero EID 3 events in the follow-on window",
         "powershell_record_id": 801,
         "file_record_id": 53318,
-        "rule_tier_result": "matches registry_set_runmru_interpreter_or_lolbin.yml via the bare powershell token; does not match registry_set_clickfix_runmru_download.yml because no alert-tier construct is present"
+        "rule_tier_result": "matches registry_set_runmru_interpreter_or_lolbin.yml via the bare powershell token; does not match registry_set_clickfix_runmru_download.yml because no strong command or lure construct is present"
       }
     ]
   },
@@ -232,24 +240,27 @@
       "ref": "evidence/payloads/verify.hta",
       "sha256": "dd2e8246c643f439d270510877ce3f20467cee2e49dd159914a64b5cdab559b1",
       "purpose": "Form A remote HTA",
-      "present_in_supplied_working_copy": false
+      "present_in_committed_tree": true,
+      "hash_verified": true
     },
     {
       "name": "server.py",
       "ref": "evidence/payloads/server.py",
       "sha256": "4bb6b7b0071f3ff71613f9cbfa161500ef3d0fa057ede2b4d7e9c022a85cf870",
       "purpose": "benign kali HTTP payload and callback service",
-      "present_in_supplied_working_copy": false
+      "present_in_committed_tree": true,
+      "hash_verified": true
     },
     {
       "name": "stage1-decoded.ps1",
       "ref": "evidence/payloads/stage1-decoded.ps1",
       "sha256": "755f8f5e1a54785247bf72cb451576b8d19fe5fd9f67bd8beae6d67b0b94c9ee",
       "purpose": "decoded benign Form A PowerShell stage",
-      "present_in_supplied_working_copy": false
+      "present_in_committed_tree": true,
+      "hash_verified": true
     }
   ],
-  "payload_hash_manifest": "evidence/SHA256SUMS.txt",
+  "payload_hash_manifest": "evidence/payloads/SHA256SUMS.txt",
   "observed_techniques": [
     {
       "attack_id": "T1204.002",
@@ -291,8 +302,8 @@
         "C": "RunMRU c EID 13 record 44080: cmd, curl URL/output, and PowerShell -File command.",
         "D": "RunMRU d EID 13 record 44440: mshta inline vbscript Execute/CreateTextFile command.",
         "E": "RunMRU e EID 13 record 44471: finger lab@192.168.4.50 piped to cmd.",
-        "F": "RunMRU f EID 13 record 48010: local PowerShell Set-Content command, 120 spaces, then # verify you are human ... captcha token 7f3a.",
-        "G": "RunMRU g EID 13 record 53135: bare powershell token with local Set-Content and no alert-tier construct; hunt-tier match only."
+        "F": "RunMRU f EID 13 record 48010: local PowerShell Set-Content command, 120 spaces, then # verify you are human ... captcha token 7f3a; matches the alert lure branch and the hunt-tier powershell branch.",
+        "G": "RunMRU g EID 13 record 53135: bare powershell token with local Set-Content and no strong command or lure construct; hunt-tier match only."
       }
     },
     {
@@ -373,19 +384,31 @@
     {
       "ref": "evidence/payloads/",
       "format": "declared benign payload directory",
-      "present_in_supplied_working_copy": false,
-      "shows": ["verify.hta", "server.py", "stage1-decoded.ps1"]
+      "present_in_committed_tree": true,
+      "hash_verified": true,
+      "shows": ["verify.hta", "server.py", "stage1-decoded.ps1", "SHA256SUMS.txt"]
     },
     {
-      "ref": "evidence/SHA256SUMS.txt",
+      "ref": "evidence/payloads/SHA256SUMS.txt",
       "format": "SHA-256 safety hash manifest for evidence/payloads/",
-      "rehash_status": "not independently recomputed because evidence/payloads/ is absent from the supplied working copy"
+      "rehash_status": "verified against the three committed payload files"
     },
     {
       "ref": "post-run check-lab-scope.py manifest",
       "format": "safety scope manifest with Sysmon EID 3 attribution",
-      "present_in_supplied_working_copy": false,
-      "shows": "Declared attack tools stayed lab-internal; only svchost.exe OS DNS telemetry was off-lab."
+      "present_in_committed_tree": true,
+      "shows": "Declared attack tools stayed lab-internal; the stage2 Resolve-DnsName step caused an OS svchost.exe lookup to a public resolver, recorded but not judged."
+    },
+    {
+      "ref": "evidence/safety/check-lab-scope-fg.json",
+      "format": "follow-on safety scope result",
+      "result": "PASS",
+      "shows": "Forms F/G produced 0 EID 3 and 0 EID 22 events in the 07:29 UTC window."
+    },
+    {
+      "ref": "evidence/safety/manual-network-scope-fg.txt",
+      "format": "manual full wevtutil network-scope export",
+      "shows": "The full export returned 0; Forms F/G were local-only."
     }
   ],
   "sigma": [
@@ -395,10 +418,10 @@
       "status": "experimental",
       "forms_matched": ["A", "B", "C", "D", "E", "F"],
       "matching_record_ids": [42803, 43779, 44080, 44440, 44471, 48010],
-      "telemetry_result": "matches verified non-MRUList RunMRU values A-F through existing alert-tier constructs: A via http://, B via IEX/http://, C via curl/http://, D via mshta vbscript:, E via bare finger, and the new whitespace/hash-padded Form F. It does not match Form G, which has only a bare powershell token and local Set-Content command.",
+      "telemetry_result": "matches verified non-MRUList RunMRU values A-F: A record 42803 via http://, B record 43779 via IEX/http://, C record 44080 via http://, D record 44440 via mshta vbscript:, E record 44471 via finger/pipe-to-cmd, and F record 48010 via selection_alert_lure. It does not match Form G record 53135, which has only a bare powershell token and local Set-Content command.",
       "provisional_precision": {
-        "fp_likelihood": "low",
-        "precision_notes": "The clean corpus contains only about six RunMRU writes and about three human Run-dialog values, so zero matches are weak FP evidence. This tier requires a suspicious construct beyond a bare tool name; its additive value is no-URL Forms D and E, which the upstream level-high ClickFix RunMRU rules structurally miss. Bare interpreter-only values remain in the hunt tier.",
+        "fp_likelihood": "medium",
+        "precision_notes": "The clean corpus contains only about six RunMRU writes and about three human Run-dialog values, so zero matches do not establish a low-FP rate. Bare UNC and loose wget, curl, and -o substrings moved to the broad hunt tier; DavWWWRoot retains specific WebDAV coverage. The lure branch uses specific ClickFix wording grounded in Form F, but benign support text can still collide.",
         "recommended_role": "alert",
         "level": "high"
       }
@@ -407,20 +430,19 @@
       "ref": "sigma/registry_set_runmru_interpreter_or_lolbin.yml",
       "tier": "broad-hunt",
       "status": "experimental",
-      "forms_matched": ["G"],
-      "matching_record_ids": [53135],
+      "forms_matched": ["F", "G"],
+      "matching_record_ids": [48010, 53135],
       "forms_not_matched": {
         "A": "Excluded from the hunt tier because the value contains the alert-tier http:// construct.",
         "B": "Excluded from the hunt tier because the value contains alert-tier IEX, DownloadString, Net.WebClient, hidden-window, and http:// constructs.",
-        "C": "Excluded from the hunt tier because the value contains alert-tier curl, http://, and -o constructs.",
+        "C": "Excluded from the hunt tier because the value contains the strong alert-tier http:// construct.",
         "D": "Excluded from the hunt tier because the value contains the alert-tier mshta vbscript: construct.",
-        "E": "Excluded from the hunt tier because the value contains the alert-tier finger and pipe-to-cmd constructs.",
-        "F": "Excluded from the hunt tier because the padded value matches the existing alert tier."
+        "E": "Excluded from the hunt tier because the value contains the alert-tier finger and pipe-to-cmd constructs."
       },
-      "telemetry_result": "Form G finally exercises this tier in lab telemetry: record 53135 matches the bare powershell token and is not filtered because it contains no alert-tier construct. Forms A-F are intentionally excluded because they match the alert tier.",
+      "telemetry_result": "Forms F and G exercise this tier in lab telemetry: records 48010 and 53135 both match the bare powershell token and are not filtered by a strong alert command construct. Form F also matches the alert tier's lure branch, so the overlap is intentional; Form G remains hunt-only.",
       "provisional_precision": {
         "fp_likelihood": "high",
-        "precision_notes": "This is a correlation lead that matches the SharpRDP-style bare powershell.exe\\1 value and routine administrator paste alike; the clean corpus has only about three human RunMRU samples, including cmd.",
+        "precision_notes": "This is a correlation lead that matches the SharpRDP-style bare powershell.exe\\1 value, loose UNC/download substrings, and routine administrator paste alike. The clean corpus has only about three human RunMRU samples, including cmd. Lure-only alert values can overlap when they also contain an interpreter, as Form F does.",
         "recommended_role": "hunt",
         "level": "low"
       }
@@ -486,7 +508,7 @@
       "forms": ["A", "B", "C", "D", "E", "F", "G"],
       "upstream_level": "low",
       "disposition": "adopt as the broad RunMRU hunt baseline",
-      "coverage_note": "Its broad RunMRU command-token logic catches all seven verified forms; the local additive claim remains the measured precise-alert behavior for suspicious constructs plus the locally exercised hunt-tier behavior for bare Form G."
+      "coverage_note": "Its broad RunMRU command-token logic catches all seven verified forms; the local additive claim remains the measured precise-alert behavior for strong command/lure constructs plus the locally exercised hunt-tier behavior for Forms F and G."
     },
     {
       "source": "SigmaHQ/sigma",
@@ -579,7 +601,7 @@
       "status": "OPEN",
       "lab_runnable": true,
       "reason": "No WebDAV service was stood up in these runs; this was a skipped step, not a missing capability.",
-      "rule_coverage": "The precise alert tier now includes UNC \\\\ and DavWWWRoot constructs, but this scenario remains unverified."
+      "rule_coverage": "The precise alert tier retains DavWWWRoot coverage; bare UNC is a hunt-tier indicator. Neither path has been lab-verified."
     },
     {
       "name": "FileFix / address-bar paste",
@@ -608,9 +630,9 @@
     "No NSM was available, so packet, Zeek, Suricata, HTTP-header, and network User-Agent claims are out of scope.",
     "The guest-agent PowerShell trigger, rather than explorer.exe, is the parent of every top process; modeled RunMRU values are under HKU\\.DEFAULT.",
     "RunMRU EID 13 establishes the registry artifact but does not prove a human paste.",
-    "Form F provides a padding positive, but this repository does not yet ship a dedicated padding rule; upstream adoption and measurement is the next step.",
-    "The separate check-lab-scope.py safety manifest is not present in this supplied working copy.",
-    "The evidence/payloads/ directory is absent from this supplied working copy; only its SHA256SUMS.txt entries are available."
+    "Form F provides a padding positive and now matches the local alert's lure branch, but this repository does not ship a dedicated whitespace-padding rule; upstream adoption and measurement remains the next step.",
+    "The A-E stage2 Resolve-DnsName step reached a public resolver through OS svchost.exe; this is recorded, not judged. Future runs should use a lab resolver or omit the step.",
+    "The committed evidence/payloads/SHA256SUMS.txt values verify against verify.hta, server.py, and stage1-decoded.ps1."
   ],
   "verified_at": "2026-12-11T07:29:31Z",
   "verifier": "Codex (analyst21)"

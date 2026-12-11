@@ -1,0 +1,12 @@
+F-G follow-on run network scope (window UTC 2026-12-11T07:29:10Z - 07:29:40Z).
+
+Full Sysmon EID 3 + EID 22 export for the window, via:
+  wevtutil qe Microsoft-Windows-Sysmon/Operational
+    /q:"*[System[(EventID=3 or EventID=22) and TimeCreated[@SystemTime>='2026-12-11T07:29:10.000Z'
+         and @SystemTime<='2026-12-11T07:29:40.000Z']]]" /f:xml
+returned ZERO events. This is a full, content-unfiltered export (not pre-filtered to lab
+traffic), so the empty net-events-fg.json is a true negative: Forms F (whitespace/# padding)
+and G (bare interpreter) are local PowerShell Set-Content commands and generated no network at
+all. check-lab-scope.py over this export reads PASS with 0 destinations. The A-E run's
+check-lab-scope.json remains the authoritative network-containment evidence for the forms that
+did use the network (mshta/powershell/cmd/curl/finger -> kali 192.168.4.50 only).
